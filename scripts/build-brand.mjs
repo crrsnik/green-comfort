@@ -4,7 +4,8 @@
  *
  *  1. Builds the logo set from assets/green-comfort-horizontal.svg (lettering already outlined):
  *       - src/_includes/brand/logo-full.svg   → inline, themable via CSS classes (horizontal, with tagline)
- *       - src/_includes/brand/logo-compact.svg → inline, themable: mark + "Green" / "Comfort" on two lines
+ *       - src/_includes/brand/logo-compact.svg → inline, themable: mark + "Green" / "Comfort" on two lines (header)
+ *       - src/_includes/brand/logo-compact-tagline.svg → same, with the tagline as a third line (footer)
  *       - src/assets/brand/logo.svg / logo-on-dark.svg → static, hard-coded colours
  *  2. Favicon set from the mark (SVG with dark-mode media query + PNG sizes) and an OG image.
  *  3. Copies the Onest variable font (latin + cyrillic) into src/assets/fonts.
@@ -71,20 +72,30 @@ const comfortBox = await bbox(`<path d="${comfortD}"/>`);
 const fullBox = await bbox(LOGO_SRC.replace(/^<svg[^>]*>|<\/svg>\s*$/g, ''));
 const r = (n) => Math.round(n * 10) / 10;
 
-/* Compact lockup (header, footer): mark + "Green" / "Comfort" stacked on two lines. */
-const lineGap = 0.32 * greenBox.h;
-const blockH = greenBox.h * 2 + lineGap;
-const markScale = (blockH * 1.18) / markBox.h;
-const markW = markBox.w * markScale, markH = markBox.h * markScale;
-const textX = markW + 0.42 * greenBox.h;
-const textTop = (markH - blockH) / 2;
-const compactW = textX + Math.max(greenBox.w, comfortBox.w);
-const compactVb = [0, 0, r(compactW), r(markH)];
-const compactInner = `<g transform="scale(${r(markScale * 1000) / 1000}) translate(${r(-markBox.x)} ${r(-markBox.y)})">${markGroup}</g>
+/* Compact lockups: mark + "Green" / "Comfort" stacked on two lines (header),
+   optionally with the tagline as a third line (footer). The mark is as tall as the text block. */
+const taglineBox = await bbox(`<path d="${taglineD}"/>`);
+function lockup({ withTagline = false } = {}) {
+  const lineGap = 0.3 * greenBox.h;
+  const tagGap = 0.42 * greenBox.h;
+  const blockH = greenBox.h * 2 + lineGap + (withTagline ? tagGap + taglineBox.h : 0);
+  const markScale = blockH / markBox.h;
+  const markW = markBox.w * markScale;
+  const textX = markW + 0.38 * greenBox.h;
+  const comfortTop = greenBox.h + lineGap;
+  const tagTop = comfortTop + greenBox.h + tagGap;
+  const w = textX + Math.max(greenBox.w, comfortBox.w, withTagline ? taglineBox.w : 0);
+  const inner = `<g transform="scale(${r(markScale * 1000) / 1000}) translate(${r(-markBox.x)} ${r(-markBox.y)})">${markGroup}</g>
   <g fill="${C.word}">
-    <path transform="translate(${r(textX - greenBox.x)} ${r(textTop - greenBox.y)})" d="${greenD}"/>
-    <path transform="translate(${r(textX - comfortBox.x)} ${r(textTop + greenBox.h + lineGap - greenBox.y)})" d="${comfortD}"/>
+    <path transform="translate(${r(textX - greenBox.x)} ${r(-greenBox.y)})" d="${greenD}"/>
+    <path transform="translate(${r(textX - comfortBox.x)} ${r(comfortTop - greenBox.y)})" d="${comfortD}"/>${withTagline ? `
+    <path transform="translate(${r(textX - taglineBox.x)} ${r(tagTop - taglineBox.y)})" d="${taglineD}"/>` : ''}
   </g>`;
+  return { vb: [0, 0, r(w), r(blockH)], inner };
+}
+const compact = lockup();
+const compactTagline = lockup({ withTagline: true });
+const compactVb = compact.vb;
 
 /* Full horizontal logo (with tagline), trimmed to its content. */
 const pad = 6;
@@ -104,7 +115,8 @@ function logoSvg({ vb, inner, full, colors }) {
 const LIGHT = C;
 const DARK = { ink: '#EEF2F8', word: '#8FD8A0', red: '#F0443D', blue: '#3AA3F5' };
 await fs.writeFile(out('_includes/brand/logo-full.svg'), logoSvg({ vb: fullVb, inner: fullInner, full: true }));
-await fs.writeFile(out('_includes/brand/logo-compact.svg'), logoSvg({ vb: compactVb, inner: compactInner }));
+await fs.writeFile(out('_includes/brand/logo-compact.svg'), logoSvg({ vb: compact.vb, inner: compact.inner }));
+await fs.writeFile(out('_includes/brand/logo-compact-tagline.svg'), logoSvg({ vb: compactTagline.vb, inner: compactTagline.inner }));
 const logoLightStatic = logoSvg({ vb: fullVb, inner: fullInner, colors: LIGHT });
 await fs.writeFile(out('assets/brand/logo.svg'), logoLightStatic);
 await fs.writeFile(out('assets/brand/logo-on-dark.svg'), logoSvg({ vb: fullVb, inner: fullInner, colors: DARK }));

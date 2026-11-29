@@ -31,7 +31,7 @@
 
 .site-header__brand {
   display: block;
-  width: 9rem;
+  width: 9.5rem;
   flex: none;
   margin-right: auto;
   border-radius: var(--radius-sm);
@@ -203,7 +203,7 @@
 }
 
 @media (min-width: 30rem) {
-  .site-header__brand { width: 10.5rem; }
+  .site-header__brand { width: 11.5rem; }
 }
 
 @media (min-width: 60rem) {
