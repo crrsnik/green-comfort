@@ -53,7 +53,7 @@ const green = textPath(bricolage, 'Green', 230, 100, 116, -4);
 const comfort = textPath(bricolage, 'Comfort', 230, 204, 116, -4);
 const tagline = textPath(fraunces, 'heating, water & fresh air', 232, 252, 28);
 
-// Mark geometry (copied verbatim from assets/green-comfort-logo.svg)
+// Mark geometry (copied verbatim from assets/logo1/green-comfort-logo.svg)
 const markInner = (c) => `
     <path class="${c.steam}" d="M78 29 C71 22 86 17 79 9" fill="none" stroke-width="5" stroke-linecap="round"${c.steamAttr}/>
     <rect class="${c.ink}" x="72" y="34" width="12" height="24" rx="2"${c.inkFill}/>
