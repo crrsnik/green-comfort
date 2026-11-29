@@ -31,7 +31,7 @@
   top: var(--dot);
   bottom: calc(-1 * var(--space-5));
   width: 1px;
-  background: rgb(243 246 251 / 0.24);
+  background: rgb(243 239 230 / 0.24);
 }
 
 .process__num {
@@ -41,7 +41,7 @@
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
-  border: 1px solid rgb(243 246 251 / 0.32);
+  border: 1px solid rgb(243 239 230 / 0.32);
   font-size: var(--fs-sm);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
