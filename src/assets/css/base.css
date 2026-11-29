@@ -167,9 +167,11 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--space-2)); }
 .gc-logo { height: auto; width: 100%; }
 .gc-logo__ink { fill: var(--logo-ink); }
 .gc-logo__ink-stroke { stroke: var(--logo-ink); }
-.gc-logo__red { fill: var(--logo-red); }
-.gc-logo__red-stroke { stroke: var(--logo-red); }
-.gc-logo__blue { fill: var(--logo-blue); }
+.gc-logo__warm { fill: var(--logo-warm); }
+.gc-logo__warm-stroke { stroke: var(--logo-warm); }
+.gc-logo__cool { fill: var(--logo-cool); }
+.gc-logo__cool-stroke { stroke: var(--logo-cool); }
+.gc-logo__green { fill: var(--logo-green); }
 .gc-logo__word { fill: var(--logo-word); }
 
 /* ---------- Buttons ---------- */

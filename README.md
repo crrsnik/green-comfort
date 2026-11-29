@@ -33,12 +33,12 @@ For best performance, turn on **gzip/brotli** and **long cache headers** for `/a
 
 `scripts/build-brand.mjs` reads the original files in `/assets` and writes its results into `src/`. The regular build doesn't need to run it again. It:
 
-- **builds the logo set from `assets/logo2/green-comfort-horizontal.svg`** (lettering already outlined). The logo colours are swapped for CSS classes, so the inline logos switch with the theme. It produces:
+- **builds the logo set from `assets/<dir>/<name>-light-horizontal.svg`**, as set in the `LOGO` block at the top of the script (this branch: `assets/logo2/green-comfort-classic-*`). Lettering is already outlined. The logo colours are swapped for CSS classes (`.gc-logo__ink`, `__green`, `__word`, `__warm`, `__cool` in `base.css`), so the inline logos switch with the theme; the dark-theme colours are read from the matching `-dark-horizontal.svg`. It produces:
   - `src/_includes/brand/logo-compact.svg`: header lockup, the house mark with "Green" / "Comfort" on two lines
   - `src/_includes/brand/logo-compact-tagline.svg`: footer lockup, the same with the tagline as a third line
   - `src/_includes/brand/logo-full.svg`: the full horizontal logo with the tagline (not used on the page at the moment)
   - `src/assets/brand/logo.svg` and `logo-on-dark.svg`: static versions for use elsewhere
-- creates the favicon set from the house mark (`favicon.svg` with a dark-mode variant, plus PNGs at 32, 180, 192 and 512 px) and `og-image.jpg` (1200×630)
+- creates the favicon set from `<name>-light-icon.svg` and the app icons from `<name>-light-app-icon.svg` (`favicon.svg` with a dark-mode variant, plus PNGs at 32, 180, 192 and 512 px) and `og-image.jpg` (1200×630)
 - copies the **Onest** variable font (Latin + Cyrillic, OFL licence) into `src/assets/fonts/`
 - copies the portfolio photos into `src/assets/img/` with readable names (`heating-01.jpg` …). The photos are auto-rotated and their metadata is stripped.
 
