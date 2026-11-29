@@ -1,0 +1,53 @@
+/* Why choose Green Comfort — 5 advantage cards on a deep-green band */
+
+.why-us {
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
+  padding-bottom: var(--space-8);
+}
+.why-us .eyebrow { color: var(--brand-mint); }
+.why-us .section-head__title { color: var(--color-on-inverse); }
+
+.why-us__grid {
+  display: grid;
+  gap: 1px;
+  background: rgb(243 239 230 / 0.16); /* grid lines between cards */
+  border: 1px solid rgb(243 239 230 / 0.16);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.why-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface-inverse);
+}
+
+.why-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: rgb(143 211 166 / 0.14);
+  color: var(--brand-mint);
+}
+.why-card:nth-child(2) .why-card__icon,
+.why-card:nth-child(5) .why-card__icon { background: rgb(240 138 82 / 0.16); color: #f4a06f; }
+.why-card:nth-child(4) .why-card__icon { background: rgb(124 192 230 / 0.16); color: #9ed0ee; }
+
+.why-card__title { font-size: var(--fs-md); color: var(--color-on-inverse); }
+.why-card__text { font-size: var(--fs-sm); color: var(--color-on-inverse-muted); }
+
+@media (min-width: 40rem) {
+  .why-us__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why-card:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .why-us__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .why-card { padding: var(--space-6) var(--space-5); }
+  .why-card:last-child { grid-column: auto; }
+}

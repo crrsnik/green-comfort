@@ -1,0 +1,18 @@
+{#- WordPress: template-parts/process.php (ACF repeater: title, text) -#}
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ t.process.eyebrow }}</p>
+      <h2 class="section-head__title" id="process-title">{{ t.process.title | typo(lang.code) }}</h2>
+    </header>
+    <ol class="process__steps">
+      {%- for step in t.process.steps %}
+      <li class="process__step">
+        <span class="process__num" aria-hidden="true">{{ loop.index | pad2 }}</span>
+        <h3 class="process__title">{{ step.title | typo(lang.code) }}</h3>
+        <p class="process__text">{{ step.text | typo(lang.code) }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

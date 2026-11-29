@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Green Comfort — Pompes à chaleur, chauffage, plomberie et climatisation",
+    "description": "Installation, dépannage et entretien de pompes à chaleur, chaudières, plomberie, ventilation et climatisation pour particuliers et entreprises. Déplacement et devis gratuits, prix fixe, travaux garantis."
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "home": "Green Comfort — accueil",
+    "nav": { "label": "Navigation principale", "services": "Services", "why": "Pourquoi nous", "contact": "Contact" },
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "themeToDark": "Passer au thème sombre",
+    "themeToLight": "Passer au thème clair",
+    "language": "Langue",
+    "call": "Appeler",
+    "carousel": {
+      "label": "Photos de nos réalisations : {title}",
+      "prev": "Photo précédente",
+      "next": "Photo suivante",
+      "slide": "{n} sur {total}",
+      "dot": "Afficher la photo {n}",
+      "dots": "Choisir une photo"
+    },
+    "serviceCta": "Parler de votre projet"
+  },
+  "hero": {
+    "eyebrow": "Chauffage · Eau · Air pur",
+    "title": "Chaleur, eau et air pur pour votre maison et votre entreprise",
+    "lead": "Installation, dépannage et entretien de vos équipements, clés en main : de la pompe à chaleur à l’alimentation de secours. Un travail rapide, propre et garanti — pour que vous profitiez de votre confort sans jamais penser à la technique.",
+    "cta": "Demander une consultation gratuite",
+    "callPrefix": "ou appelez-nous",
+    "facts": ["Déplacement et devis gratuits", "Prix fixe après visite", "Travaux garantis"],
+    "imageAlt": "Pompe à chaleur installée par Green Comfort à côté d’une maison"
+  },
+  "services": {
+    "eyebrow": "Nos services",
+    "title": "Trois métiers, une seule équipe",
+    "intro": "Pour les maisons, les appartements, les bureaux et les sites industriels — de l’étude à l’entretien.",
+    "more": "En savoir plus"
+  },
+  "why": {
+    "eyebrow": "Pourquoi Green Comfort",
+    "title": "Des prix clairs, un travail propre, de vraies garanties",
+    "items": [
+      { "icon": "visit", "title": "Déplacement et devis gratuits", "text": "Nous venons sur place, évaluons les travaux et vous remettons un devis détaillé avant de commencer." },
+      { "icon": "price", "title": "Prix fixe", "text": "Après la visite, le prix est arrêté. Aucune mauvaise surprise sur la facture." },
+      { "icon": "shield", "title": "Garantie", "text": "Notre installation et le matériel posé sont couverts par une garantie." },
+      { "icon": "expertise", "title": "Une expertise complète", "text": "Génie climatique, énergies renouvelables et électricité : une seule équipe qui voit l’ensemble." },
+      { "icon": "clean", "title": "Un chantier propre", "text": "Nous protégeons les lieux pendant les travaux et nettoyons avant de partir." }
+    ]
+  },
+  "process": {
+    "eyebrow": "Notre méthode",
+    "title": "Comment nous travaillons",
+    "steps": [
+      { "title": "Demande", "text": "Appelez-nous ou remplissez le formulaire en quelques mots." },
+      { "title": "Visite et devis gratuits", "text": "Nous évaluons le chantier et établissons un devis détaillé." },
+      { "title": "Contrat à prix fixe", "text": "Vous signez un contrat dont le prix ne bougera pas." },
+      { "title": "Installation", "text": "Notre équipe réalise les travaux proprement, dans les délais convenus." },
+      { "title": "Mise en service et garantie", "text": "Nous démarrons et réglons l’installation, vous expliquons son fonctionnement et vous remettons la garantie." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Parlons de votre projet",
+    "lead": "Appelez-nous : nous pouvons en discuter dès aujourd’hui.",
+    "freeNote": "La première consultation est gratuite.",
+    "labels": { "phone": "Téléphone", "email": "E-mail", "hours": "Horaires", "address": "Adresse" },
+    "form": {
+      "title": "Envoyer une demande",
+      "name": "Votre nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "service": "Service",
+      "servicePlaceholder": "Choisissez un service",
+      "serviceOther": "Autre",
+      "message": "Votre projet en quelques mots",
+      "optional": "facultatif",
+      "consentBefore": "J’accepte que Green Comfort utilise ces informations pour répondre à ma demande, conformément à la ",
+      "consentLink": "politique de confidentialité",
+      "consentAfter": ".",
+      "honeypot": "Ne pas remplir ce champ",
+      "submit": "Envoyer la demande",
+      "sending": "Envoi en cours…",
+      "errors": {
+        "required": "Veuillez remplir ce champ.",
+        "phone": "Veuillez saisir un numéro de téléphone valide.",
+        "email": "Veuillez saisir une adresse e-mail valide.",
+        "service": "Veuillez choisir un service.",
+        "consent": "Veuillez cocher cette case pour continuer.",
+        "summary": "Veuillez corriger les champs signalés."
+      },
+      "successTitle": "Merci ! Votre demande a bien été envoyée.",
+      "successText": "Nous vous recontactons rapidement. En cas d’urgence, appelez-nous directement.",
+      "errorText": "Une erreur est survenue, votre demande n’a pas été envoyée. Réessayez ou appelez-nous."
+    }
+  },
+  "footer": {
+    "tagline": "Chauffage, eau et air pur pour les particuliers et les entreprises.",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "languageTitle": "Langue",
+    "rights": "Tous droits réservés.",
+    "privacy": "Politique de confidentialité",
+    "social": "Réseaux sociaux"
+  }
+}

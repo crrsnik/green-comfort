@@ -1,0 +1,24 @@
+{#- WordPress: template-parts/hero.php (ACF: hero group) -#}
+{% from "partials/macros.njk" import icon %}
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">{{ t.hero.eyebrow }}</p>
+      <h1 class="hero__title" id="hero-title">{{ t.hero.title | typo(lang.code) }}</h1>
+      <p class="hero__lead">{{ t.hero.lead | typo(lang.code) }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent btn--lg" href="#contact">{{ t.hero.cta }}{{ icon("arrow-right", "btn__icon") }}</a>
+        <p class="hero__call">{{ t.hero.callPrefix }} <a class="hero__call-link" href="tel:{{ site.phone.href }}">{{ site.phone.display }}</a></p>
+      </div>
+      <ul class="hero__facts">
+        {%- for fact in t.hero.facts %}
+        <li class="hero__fact">{{ icon("check", "hero__fact-icon") }}{{ fact | typo(lang.code) }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="hero__media">
+      <img class="hero__img" src="/assets/img/hero.jpg" alt="{{ t.hero.imageAlt }}"
+        sizes="(min-width: 960px) 40vw, 100vw" loading="eager">
+    </div>
+  </div>
+</section>

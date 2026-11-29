@@ -1,0 +1,63 @@
+{#- Base document. WordPress: header.php (everything up to <body>) + footer.php (scripts, </body>). -#}
+{%- set t = i18n[lang.code] -%}
+{%- set siteUrl = site.url | replace(r/\/$/, "") -%}
+{%- set canonical = siteUrl + lang.path -%}
+<!doctype html>
+<html lang="{{ lang.code }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t.meta.title | typo(lang.code) }}</title>
+  <meta name="description" content="{{ t.meta.description | typo(lang.code) }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {%- for l in languages %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ siteUrl + l.path }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ siteUrl }}/">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1A16" media="(prefers-color-scheme: dark)">
+  {#- Set theme before first paint (no flash). Keep in sync with assets/js/theme.js. -#}
+  <script>(function(d){d.className=d.className.replace(/\bno-js\b/,'js');var t;try{t=localStorage.getItem('gc-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})(document.documentElement);</script>
+
+  <link rel="preload" href="/assets/fonts/onest-{{ 'cyrillic' if lang.code == 'ru' else 'latin' }}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {#- CSS bundle inlined (≈8 KB gzipped) to avoid a render-blocking request. Also published as /assets/css/main.css.
+      WordPress: wp_enqueue_style() each file from assets/css/ instead (or inline via wp_add_inline_style). -#}
+  <style>{{ cssBundle | safe }}</style>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ t.meta.title | typo(lang.code) }}">
+  <meta property="og:description" content="{{ t.meta.description | typo(lang.code) }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ siteUrl }}/assets/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ lang.locale }}">
+  {%- for l in languages %}{% if l.code != lang.code %}
+  <meta property="og:locale:alternate" content="{{ l.locale }}">
+  {%- endif %}{% endfor %}
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">{{ site | jsonLd(t, lang, services) | safe }}</script>
+
+  <script type="module" src="/assets/js/theme.js?v={{ buildId }}"></script>
+  <script type="module" src="/assets/js/nav.js?v={{ buildId }}"></script>
+  <script type="module" src="/assets/js/i18n-switcher.js?v={{ buildId }}"></script>
+  <script type="module" src="/assets/js/lang-menu.js?v={{ buildId }}"></script>
+  <script type="module" src="/assets/js/carousel.js?v={{ buildId }}"></script>
+  <script type="module" src="/assets/js/form.js?v={{ buildId }}"></script>
+</head>
+<body class="page">
+  {% include "partials/icons.njk" %}
+  <a class="skip-link" href="#main">{{ t.ui.skip }}</a>
+  {{ content | safe }}
+</body>
+</html>

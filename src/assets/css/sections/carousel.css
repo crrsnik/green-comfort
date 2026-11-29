@@ -1,0 +1,101 @@
+/* Photo carousel — native scroll-snap (touch swipe for free), enhanced by carousel.js */
+
+.carousel { position: relative; }
+
+.carousel__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+}
+.carousel__viewport::-webkit-scrollbar { display: none; }
+.carousel__viewport:focus-visible { outline-offset: 4px; }
+
+.carousel__track { display: flex; }
+
+.carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel__slide picture,
+.carousel__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.no-js .carousel__controls { display: none; }
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  color: var(--color-text);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+.carousel__btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.carousel__btn:disabled { opacity: 0.35; cursor: default; }
+.carousel__btn .icon { width: 1.25rem; height: 1.25rem; stroke-width: 2; }
+
+.carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel__dot {
+  position: relative;
+  width: 1.25rem;
+  height: 1.75rem;
+}
+.carousel__dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-border-strong);
+  transform: translate(-50%, -50%);
+  transition: width var(--dur) var(--ease-out), background-color var(--dur) ease;
+}
+.carousel__dot:hover::before { background: var(--color-text-muted); }
+.carousel__dot[aria-current="true"] { width: 1.75rem; }
+.carousel__dot[aria-current="true"]::before { width: 1.25rem; background: var(--color-accent); }
+
+.carousel__counter {
+  flex: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+[data-carousel-current] { color: var(--color-text); }
+
+/* Many photos on a narrow screen: dots would wrap — keep the counter only */
+@media (max-width: 29.99rem) {
+  .carousel__dots { display: none; }
+  .carousel__counter { order: -1; margin-right: auto; }
+}

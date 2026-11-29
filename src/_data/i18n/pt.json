@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Green Comfort — Bombas de calor, aquecimento, canalização e climatização",
+    "description": "Instalação, reparação e manutenção de bombas de calor, caldeiras, canalização, ventilação e ar condicionado para particulares e empresas. Deslocação e orçamento gratuitos, preço fixo, trabalhos com garantia."
+  },
+  "ui": {
+    "skip": "Saltar para o conteúdo",
+    "home": "Green Comfort — página inicial",
+    "nav": { "label": "Navegação principal", "services": "Serviços", "why": "Porquê nós", "contact": "Contacto" },
+    "menuOpen": "Abrir o menu",
+    "menuClose": "Fechar o menu",
+    "themeToDark": "Mudar para o tema escuro",
+    "themeToLight": "Mudar para o tema claro",
+    "language": "Idioma",
+    "call": "Ligar",
+    "carousel": {
+      "label": "Fotografias dos nossos trabalhos: {title}",
+      "prev": "Fotografia anterior",
+      "next": "Fotografia seguinte",
+      "slide": "{n} de {total}",
+      "dot": "Mostrar a fotografia {n}",
+      "dots": "Escolher uma fotografia"
+    },
+    "serviceCta": "Falar sobre o seu projeto"
+  },
+  "hero": {
+    "eyebrow": "Aquecimento · Água · Ar puro",
+    "title": "Calor, água e ar puro para a sua casa e a sua empresa",
+    "lead": "Instalação, reparação e manutenção dos seus equipamentos, chave na mão: da bomba de calor à alimentação de emergência. Um trabalho rápido, limpo e com garantia — para que desfrute do seu conforto sem nunca pensar na parte técnica.",
+    "cta": "Pedir uma consulta gratuita",
+    "callPrefix": "ou ligue-nos",
+    "facts": ["Deslocação e orçamento gratuitos", "Preço fixo após a visita", "Trabalhos com garantia"],
+    "imageAlt": "Bomba de calor instalada pela Green Comfort junto a uma moradia"
+  },
+  "services": {
+    "eyebrow": "Os nossos serviços",
+    "title": "Três especialidades, uma só equipa",
+    "intro": "Para moradias, apartamentos, escritórios e instalações industriais — do projeto à manutenção.",
+    "more": "Saber mais"
+  },
+  "why": {
+    "eyebrow": "Porquê a Green Comfort",
+    "title": "Preços claros, trabalho limpo, garantias reais",
+    "items": [
+      { "icon": "visit", "title": "Deslocação e orçamento gratuitos", "text": "Vamos ao local, avaliamos o trabalho e entregamos-lhe um orçamento detalhado antes de começar." },
+      { "icon": "price", "title": "Preço fixo", "text": "Depois da visita, o preço fica fechado. Sem surpresas desagradáveis na fatura." },
+      { "icon": "shield", "title": "Garantia", "text": "A nossa instalação e o equipamento colocado estão cobertos por garantia." },
+      { "icon": "expertise", "title": "Competência completa", "text": "Climatização, energias renováveis e eletricidade: uma só equipa que vê o conjunto." },
+      { "icon": "clean", "title": "Uma obra limpa", "text": "Protegemos o espaço durante os trabalhos e limpamos tudo antes de sair." }
+    ]
+  },
+  "process": {
+    "eyebrow": "O nosso método",
+    "title": "Como trabalhamos",
+    "steps": [
+      { "title": "Pedido", "text": "Ligue-nos ou preencha o formulário em poucas palavras." },
+      { "title": "Visita e orçamento gratuitos", "text": "Avaliamos a obra e elaboramos um orçamento detalhado." },
+      { "title": "Contrato a preço fixo", "text": "Assina um contrato cujo preço não muda." },
+      { "title": "Instalação", "text": "A nossa equipa executa os trabalhos com cuidado, dentro dos prazos combinados." },
+      { "title": "Arranque e garantia", "text": "Pomos a instalação a funcionar e afinamo-la, explicamos-lhe como funciona e entregamos-lhe a garantia." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Vamos falar sobre o seu projeto",
+    "lead": "Ligue-nos: podemos falar sobre isso ainda hoje.",
+    "freeNote": "A primeira consulta é gratuita.",
+    "labels": { "phone": "Telefone", "email": "E-mail", "hours": "Horário", "address": "Morada" },
+    "form": {
+      "title": "Enviar um pedido",
+      "name": "O seu nome",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "service": "Serviço",
+      "servicePlaceholder": "Escolha um serviço",
+      "serviceOther": "Outro",
+      "message": "O seu projeto em poucas palavras",
+      "optional": "opcional",
+      "consentBefore": "Aceito que a Green Comfort utilize estes dados para responder ao meu pedido, de acordo com a ",
+      "consentLink": "política de privacidade",
+      "consentAfter": ".",
+      "honeypot": "Não preencha este campo",
+      "submit": "Enviar o pedido",
+      "sending": "A enviar…",
+      "errors": {
+        "required": "Preencha este campo.",
+        "phone": "Introduza um número de telefone válido.",
+        "email": "Introduza um endereço de e-mail válido.",
+        "service": "Escolha um serviço.",
+        "consent": "Assinale esta caixa para continuar.",
+        "summary": "Corrija os campos assinalados."
+      },
+      "successTitle": "Obrigado! O seu pedido foi enviado.",
+      "successText": "Entraremos em contacto consigo brevemente. Em caso de urgência, ligue-nos diretamente.",
+      "errorText": "Ocorreu um erro e o seu pedido não foi enviado. Tente novamente ou ligue-nos."
+    }
+  },
+  "footer": {
+    "tagline": "Aquecimento, água e ar puro para particulares e empresas.",
+    "servicesTitle": "Serviços",
+    "contactTitle": "Contacto",
+    "languageTitle": "Idioma",
+    "rights": "Todos os direitos reservados.",
+    "privacy": "Política de privacidade",
+    "social": "Redes sociais"
+  }
+}

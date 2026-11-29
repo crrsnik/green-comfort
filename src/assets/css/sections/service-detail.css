@@ -1,0 +1,82 @@
+/* Service detail — text + carousel, alternating sides on desktop */
+
+.service-detail + .service-detail { border-top: 1px solid var(--color-border); }
+
+.service-detail__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.service-detail__content {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.service-detail__index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+.service-detail__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+  background: var(--color-success-bg);
+  color: var(--color-brand-text);
+}
+
+.service-detail__title {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-2);
+}
+
+.service-detail__text { color: var(--color-text-muted); max-width: 36rem; }
+.service-detail__text:first-of-type { color: var(--color-text); font-size: var(--fs-md); }
+
+.service-detail__bullets {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin-block: var(--space-2) var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.service-detail__bullet {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-weight: 550;
+}
+.service-detail__bullet-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 1px;
+  color: var(--color-accent-text);
+  stroke-width: 2.25;
+}
+
+.service-detail__media { min-width: 0; }
+
+@media (min-width: 60rem) {
+  .service-detail__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .service-detail__content { grid-column: 1 / span 5; }
+  .service-detail__media { grid-column: 7 / span 6; }
+
+  .service-detail--reverse .service-detail__content { grid-column: 8 / span 5; grid-row: 1; }
+  .service-detail--reverse .service-detail__media { grid-column: 1 / span 6; grid-row: 1; }
+}

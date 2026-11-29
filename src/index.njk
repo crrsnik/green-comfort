@@ -1,0 +1,25 @@
+---
+# One template → one static page per language (/, /en/, /ru/).
+# WordPress: front-page.php calling get_template_part() for each section, in this order.
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}index.html"
+layout: layouts/base.njk
+---
+{%- set t = i18n[lang.code] -%}
+{% include "sections/header.njk" %}
+<main id="main" tabindex="-1">
+  {% include "sections/hero.njk" %}
+  {% include "sections/services.njk" %}
+  {%- set serviceCount = services | length %}
+  {%- for service in services %}
+    {%- set serviceIndex = loop.index %}
+    {% include "sections/service-detail.njk" %}
+  {%- endfor %}
+  {% include "sections/why-us.njk" %}
+  {% include "sections/process.njk" %}
+  {% include "sections/contact.njk" %}
+</main>
+{% include "sections/footer.njk" %}

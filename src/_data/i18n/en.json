@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Green Comfort — Heat pumps, heating, plumbing & air conditioning",
+    "description": "Installation, repair and maintenance of heat pumps, boilers, plumbing, ventilation and air conditioning for homes and businesses. Free visit and quote, fixed prices, guaranteed work."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "home": "Green Comfort — home",
+    "nav": { "label": "Main navigation", "services": "Services", "why": "Why us", "contact": "Contact" },
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "language": "Language",
+    "call": "Call",
+    "carousel": {
+      "label": "Project photos: {title}",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "slide": "{n} of {total}",
+      "dot": "Show photo {n}",
+      "dots": "Choose a photo"
+    },
+    "serviceCta": "Discuss your project"
+  },
+  "hero": {
+    "eyebrow": "Heating · Water · Fresh air",
+    "title": "Heat, water and fresh air for your home and business",
+    "lead": "Turnkey installation, repair and maintenance of your building’s systems — from heat pumps to backup power. We work fast, clean and with a guarantee, so you can simply enjoy the comfort and stop thinking about the equipment.",
+    "cta": "Get a free consultation",
+    "callPrefix": "or call us",
+    "facts": ["Free visit & quote", "Fixed price after inspection", "Guaranteed work"],
+    "imageAlt": "Heat pump installed by Green Comfort beside a house"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Three trades, one team",
+    "intro": "For houses, flats, offices and industrial sites — from first survey to ongoing maintenance.",
+    "more": "Learn more"
+  },
+  "why": {
+    "eyebrow": "Why Green Comfort",
+    "title": "Clear prices, clean work, real guarantees",
+    "items": [
+      { "icon": "visit", "title": "Free visit & quote", "text": "We come out, assess the job and give you a detailed estimate before any work starts." },
+      { "icon": "price", "title": "Fixed price", "text": "Once we’ve inspected the site, the price is fixed. No surprises on the invoice." },
+      { "icon": "shield", "title": "Guaranteed work", "text": "Our installation work and the equipment we fit are both covered by warranty." },
+      { "icon": "expertise", "title": "Broad expertise", "text": "Climate systems, renewable energy and electrical work — one team that sees the whole picture." },
+      { "icon": "clean", "title": "A clean site", "text": "We protect your home while we work and tidy up before we leave." }
+    ]
+  },
+  "process": {
+    "eyebrow": "Our process",
+    "title": "How we work",
+    "steps": [
+      { "title": "Request", "text": "Call us or fill in the form — a few words are enough." },
+      { "title": "Free visit & quote", "text": "We inspect the site and prepare a detailed estimate." },
+      { "title": "Fixed-price contract", "text": "You sign a contract with a price that won’t change." },
+      { "title": "Installation", "text": "Our team does the work cleanly and on the agreed schedule." },
+      { "title": "Commissioning & warranty", "text": "We start up and fine-tune the system, show you how it works and hand over the warranty." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s talk about your project",
+    "lead": "Give us a call and we can discuss it today.",
+    "freeNote": "The first consultation is free.",
+    "labels": { "phone": "Phone", "email": "Email", "hours": "Hours", "address": "Address" },
+    "form": {
+      "title": "Send a request",
+      "name": "Your name",
+      "phone": "Phone",
+      "email": "Email",
+      "service": "Service",
+      "servicePlaceholder": "Choose a service",
+      "serviceOther": "Other",
+      "message": "Tell us about your project",
+      "optional": "optional",
+      "consentBefore": "I agree that Green Comfort may use these details to reply to my request, as described in the ",
+      "consentLink": "privacy policy",
+      "consentAfter": ".",
+      "honeypot": "Leave this field empty",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "errors": {
+        "required": "Please fill in this field.",
+        "phone": "Please enter a valid phone number.",
+        "email": "Please enter a valid email address.",
+        "service": "Please choose a service.",
+        "consent": "Please tick this box to continue.",
+        "summary": "Please correct the highlighted fields."
+      },
+      "successTitle": "Thank you! Your request has been sent.",
+      "successText": "We’ll get back to you shortly. If it’s urgent, just give us a call.",
+      "errorText": "Something went wrong and your request wasn’t sent. Please try again or call us."
+    }
+  },
+  "footer": {
+    "tagline": "Heating, water and fresh air for homes and businesses.",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "languageTitle": "Language",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy policy",
+    "social": "Social media"
+  }
+}

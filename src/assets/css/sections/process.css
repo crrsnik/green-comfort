@@ -1,0 +1,75 @@
+/* How we work — 5-step timeline: vertical on mobile, horizontal on desktop */
+
+.process {
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
+  padding-top: var(--space-6);
+}
+.process .eyebrow { color: var(--brand-mint); }
+.process .section-head__title { color: var(--color-on-inverse); }
+
+.process__steps {
+  --dot: 2.75rem;
+  display: grid;
+  gap: var(--space-5);
+  counter-reset: step;
+}
+
+.process__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot) 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+/* Connector line */
+.process__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot) / 2);
+  top: var(--dot);
+  bottom: calc(-1 * var(--space-5));
+  width: 1px;
+  background: rgb(243 239 230 / 0.24);
+}
+
+.process__num {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  border: 1px solid rgb(243 239 230 / 0.32);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-on-inverse);
+  background: var(--color-surface-inverse);
+  position: relative;
+  z-index: 1;
+}
+.process__step:last-child .process__num {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.process__title { font-size: var(--fs-md); padding-top: 0.55rem; color: var(--color-on-inverse); }
+.process__text { font-size: var(--fs-sm); color: var(--color-on-inverse-muted); }
+
+@media (min-width: 60rem) {
+  .process__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); }
+  .process__step { grid-template-columns: 1fr; row-gap: var(--space-3); align-content: start; }
+  .process__num { grid-row: auto; }
+  .process__title { padding-top: var(--space-2); }
+  .process__step:not(:last-child)::after {
+    left: var(--dot);
+    right: calc(-1 * var(--space-5));
+    top: calc(var(--dot) / 2);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+}

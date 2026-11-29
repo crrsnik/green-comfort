@@ -1,0 +1,19 @@
+{#- WordPress: template-parts/why-us.php (ACF repeater: icon, title, text) -#}
+{% from "partials/macros.njk" import icon %}
+<section class="section why-us" id="why-us" aria-labelledby="why-us-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ t.why.eyebrow }}</p>
+      <h2 class="section-head__title" id="why-us-title">{{ t.why.title | typo(lang.code) }}</h2>
+    </header>
+    <ul class="why-us__grid">
+      {%- for item in t.why.items %}
+      <li class="why-card">
+        <span class="why-card__icon">{{ icon(item.icon) }}</span>
+        <h3 class="why-card__title">{{ item.title | typo(lang.code) }}</h3>
+        <p class="why-card__text">{{ item.text | typo(lang.code) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

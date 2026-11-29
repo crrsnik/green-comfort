@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "heating",
+    "icon": "heat-pump",
+    "title": {
+      "fr": "Chauffage et pompes à chaleur",
+      "en": "Heating & heat pumps",
+      "ru": "Отопление и тепловые насосы",
+      "pt": "Aquecimento e bombas de calor"
+    },
+    "short": {
+      "fr": "Pompes à chaleur, chaudières gaz et électriques, alimentation de secours.",
+      "en": "Heat pumps, gas and electric boilers, backup power.",
+      "ru": "Тепловые насосы, газовые и электрические котлы, бесперебойное питание.",
+      "pt": "Bombas de calor, caldeiras a gás e elétricas, alimentação de emergência."
+    },
+    "body": {
+      "fr": [
+        "Une pompe à chaleur peut réduire votre facture de chauffage jusqu’à 60–70 % par rapport à une chaudière gaz. Nous la dimensionnons selon votre maison, montons le dossier d’aides et livrons une installation clés en main, prête à fonctionner.",
+        "Nous posons aussi des chaudières gaz et électriques de toute complexité — étude, installation, mise en service et entretien sous garantie — ainsi que des onduleurs et batteries qui maintiennent chaudière, pompes et domotique en marche pendant les coupures de courant."
+      ],
+      "en": [
+        "A heat pump can cut your heating bills by up to 60–70% compared with a gas boiler. We size the system to your home, handle the subsidy paperwork, then install and commission everything turnkey.",
+        "We also fit gas and electric boilers of any complexity — design, installation, commissioning and warranty service — plus UPS and battery systems that keep your boiler, pumps and smart home running through any power cut."
+      ],
+      "ru": [
+        "Тепловой насос снижает счета за отопление до 60–70 % по сравнению с газовым котлом. Подберём мощность под ваш дом, оформим субсидии, смонтируем и запустим систему под ключ.",
+        "Устанавливаем газовые и электрические котлы любой сложности — проект, монтаж, пусконаладка и сервис с гарантией. А системы бесперебойного питания сохранят работу котла, насоса и «умного дома» при любом отключении электричества."
+      ],
+      "pt": [
+        "Uma bomba de calor pode reduzir a sua fatura de aquecimento até 60–70 % em comparação com uma caldeira a gás. Dimensionamos o sistema à medida da sua casa, tratamos do processo de apoios e entregamos uma instalação chave na mão, pronta a funcionar.",
+        "Instalamos também caldeiras a gás e elétricas de qualquer complexidade — projeto, instalação, arranque e manutenção com garantia — bem como UPS e baterias que mantêm a caldeira, as bombas e a domótica a funcionar durante os cortes de energia."
+      ]
+    },
+    "bullets": {
+      "fr": ["Dimensionnement sur mesure pour votre maison", "Accompagnement pour les aides et subventions", "Mise en service et entretien sous garantie"],
+      "en": ["System sized to your home", "Subsidy paperwork handled for you", "Commissioning and warranty service"],
+      "ru": ["Подбор мощности под ваш дом", "Помощь с оформлением субсидий", "Пусконаладка и гарантийный сервис"],
+      "pt": ["Dimensionamento à medida da sua casa", "Apoio no processo de incentivos e subsídios", "Arranque e manutenção com garantia"]
+    },
+    "images": [
+      { "src": "heating-01.jpg", "alt": { "fr": "Unité extérieure de pompe à chaleur installée sur un toit gravillonné, raccordée à travers le mur", "en": "Heat pump outdoor unit installed on a gravel roof, connected through the wall", "ru": "Наружный блок теплового насоса на гравийной кровле с подключением через стену", "pt": "Unidade exterior de bomba de calor instalada num telhado de gravilha, ligada através da parede" } },
+      { "src": "heating-02.jpg", "alt": { "fr": "Unité extérieure de pompe à chaleur à côté de l’entrée d’une maison", "en": "Heat pump outdoor unit beside a house entrance", "ru": "Наружный блок теплового насоса у входа в дом", "pt": "Unidade exterior de bomba de calor junto à entrada de uma moradia" } },
+      { "src": "heating-03.jpg", "alt": { "fr": "Module intérieur de pompe à chaleur et ballon d’eau chaude dans un local technique", "en": "Indoor heat pump module and hot-water cylinder in a utility cupboard", "ru": "Внутренний модуль теплового насоса и бойлер в техническом помещении", "pt": "Módulo interior de bomba de calor e termoacumulador numa divisão técnica" } },
+      { "src": "heating-04.jpg", "alt": { "fr": "Unité murale avec vase d’expansion et raccordements soignés", "en": "Wall-mounted unit with expansion vessel and neat pipework", "ru": "Настенный блок с расширительным баком и аккуратной обвязкой", "pt": "Unidade de parede com vaso de expansão e tubagens bem executadas" } },
+      { "src": "heating-05.jpg", "alt": { "fr": "Ballon et tuyauterie avec manomètre sur une terrasse", "en": "Storage tank and pipework with pressure gauge on a terrace", "ru": "Бак и трубная обвязка с манометром на террасе", "pt": "Depósito e tubagem com manómetro num terraço" } },
+      { "src": "heating-06.jpg", "alt": { "fr": "Tubes de plancher chauffant posés avant la chape", "en": "Underfloor heating pipes laid out before the screed", "ru": "Трубы тёплого пола перед заливкой стяжки", "pt": "Tubos de piso radiante colocados antes da betonilha" } },
+      { "src": "heating-07.jpg", "alt": { "fr": "Batteries de stockage pour l’alimentation de secours", "en": "Home battery storage stack for backup power", "ru": "Аккумуляторная батарея для резервного питания", "pt": "Baterias de armazenamento para alimentação de emergência" } },
+      { "src": "heating-08.jpg", "alt": { "fr": "Onduleur et batteries installés près du tableau électrique", "en": "Inverter and battery system installed next to the electrical panel", "ru": "Инвертор и аккумуляторы рядом с электрощитом", "pt": "Inversor e baterias instalados junto ao quadro elétrico" } },
+      { "src": "heating-09.jpg", "alt": { "fr": "Grue araignée hissant un équipement sur le toit d’une maison", "en": "Spider crane lifting equipment onto the roof of a house", "ru": "Мини-кран поднимает оборудование на крышу дома", "pt": "Grua aranha a elevar equipamento para o telhado de uma moradia" } },
+      { "src": "heating-10.jpg", "alt": { "fr": "Panneaux solaires sur un toit plat végétalisé", "en": "Solar panels on a flat green roof", "ru": "Солнечные панели на плоской зелёной кровле", "pt": "Painéis solares num telhado plano ajardinado" } },
+      { "src": "heating-11.jpg", "alt": { "fr": "Rangée de panneaux solaires sur un toit plat", "en": "Row of solar panels on a flat roof", "ru": "Ряд солнечных панелей на плоской крыше", "pt": "Fila de painéis solares num telhado plano" } },
+      { "src": "heating-12.jpg", "alt": { "fr": "Panneau solaire à côté d’un lanterneau", "en": "Solar panel next to a roof skylight", "ru": "Солнечная панель рядом с зенитным фонарём", "pt": "Painel solar junto a uma claraboia" } },
+      { "src": "heating-13.jpg", "alt": { "fr": "Panneaux solaires posés sur une toiture métallique en pente", "en": "Solar panels installed on a pitched metal roof", "ru": "Солнечные панели на скатной металлической кровле", "pt": "Painéis solares instalados num telhado metálico inclinado" } }
+    ]
+  },
+  {
+    "slug": "plumbing",
+    "icon": "plumbing",
+    "title": {
+      "fr": "Plomberie et dépannage",
+      "en": "Plumbing & repairs",
+      "ru": "Сантехника и ремонт",
+      "pt": "Canalização e reparações"
+    },
+    "short": {
+      "fr": "Chauffage, eau et évacuations — intervention le jour même.",
+      "en": "Heating, water supply and drainage — same-day call-out.",
+      "ru": "Отопление, водоснабжение и канализация — выезд в день обращения.",
+      "pt": "Aquecimento, abastecimento de água e esgotos — deslocação no próprio dia."
+    },
+    "body": {
+      "fr": [
+        "Fuites, tuyaux usés, radiateurs froids, mauvaise circulation : nous trouvons la cause et réparons durablement. Nous remplaçons tuyaux et radiateurs, rééquilibrons les circuits de chauffage et remettons en état l’alimentation en eau et les évacuations.",
+        "Nous intervenons chez les particuliers comme sur les sites industriels — et nous nous déplaçons le jour même de votre appel."
+      ],
+      "en": [
+        "Leaks, worn-out pipes, cold radiators, poor circulation — we find the cause and fix it properly. We replace pipes and radiators, rebalance heating circuits and get water supply and drainage working again.",
+        "We work in private homes and on industrial sites, and we come out the same day you call."
+      ],
+      "ru": [
+        "Устраняем протечки, меняем трубы и радиаторы, восстанавливаем циркуляцию в системе отопления. Ищем причину неисправности, а не только устраняем последствия.",
+        "Работаем в частных домах и на промышленных объектах. Выезжаем в день обращения."
+      ],
+      "pt": [
+        "Fugas, tubos gastos, radiadores frios, má circulação: encontramos a causa e reparamos de forma duradoura. Substituímos tubos e radiadores, equilibramos os circuitos de aquecimento e repomos o abastecimento de água e os esgotos em funcionamento.",
+        "Trabalhamos em casas particulares e em instalações industriais — e deslocamo-nos no próprio dia em que nos liga."
+      ]
+    },
+    "bullets": {
+      "fr": ["Intervention le jour même", "Maisons et sites industriels", "Tuyauterie, radiateurs, collecteurs, évacuations"],
+      "en": ["Same-day call-out", "Homes and industrial sites", "Pipes, radiators, manifolds, drainage"],
+      "ru": ["Выезд в день обращения", "Частные дома и промышленные объекты", "Трубы, радиаторы, коллекторы, канализация"],
+      "pt": ["Deslocação no próprio dia", "Moradias e instalações industriais", "Tubagens, radiadores, coletores, esgotos"]
+    },
+    "images": [
+      { "src": "plumbing-01.jpg", "alt": { "fr": "Collecteur de chauffage avec vannes repérées et circuits de tubes", "en": "Heating manifold with colour-coded valves and pipe circuits", "ru": "Коллектор отопления с маркированными кранами и контурами труб", "pt": "Coletor de aquecimento com válvulas identificadas por cores e circuitos de tubos" } },
+      { "src": "plumbing-02.jpg", "alt": { "fr": "Collecteur de plancher chauffant dans son coffret", "en": "Underfloor heating manifold in its wall cabinet", "ru": "Коллектор тёплого пола в монтажном шкафу", "pt": "Coletor de piso radiante no seu armário de parede" } },
+      { "src": "plumbing-03.jpg", "alt": { "fr": "Collecteur de distribution avec compteurs d’énergie individuels et tuyaux isolés", "en": "Distribution manifold with individual heat meters and insulated pipes", "ru": "Распределительный коллектор с поквартирными счётчиками тепла и утеплёнными трубами", "pt": "Coletor de distribuição com contadores de energia individuais e tubos isolados" } },
+      { "src": "plumbing-04.jpg", "alt": { "fr": "Colonne montante avec compteurs d’eau et vannes d’arrêt", "en": "Vertical riser with water meters and shut-off valves", "ru": "Стояк со счётчиками воды и запорной арматурой", "pt": "Coluna montante com contadores de água e válvulas de corte" } },
+      { "src": "plumbing-05.jpg", "alt": { "fr": "Réseau de tuyaux isolés fixés au plafond", "en": "Insulated pipe runs fixed under a ceiling", "ru": "Утеплённые трубопроводы под потолком", "pt": "Tubagens isoladas fixadas sob o teto" } },
+      { "src": "plumbing-06.jpg", "alt": { "fr": "Pose de tuyaux d’évacuation dans un caniveau", "en": "Drainage pipes being installed in a channel", "ru": "Монтаж канализационных труб в лотке", "pt": "Instalação de tubos de esgoto numa caleira" } },
+      { "src": "plumbing-07.jpg", "alt": { "fr": "Circuit de plancher chauffant sur panneaux isolants", "en": "Underfloor heating circuit on insulation panels", "ru": "Контур тёплого пола на теплоизоляционных матах", "pt": "Circuito de piso radiante sobre placas isolantes" } },
+      { "src": "plumbing-08.jpg", "alt": { "fr": "Tubes de plancher chauffant posés sur une grande surface", "en": "Underfloor heating pipes laid across a large floor", "ru": "Трубы тёплого пола на большой площади", "pt": "Tubos de piso radiante colocados numa grande superfície" } }
+    ]
+  },
+  {
+    "slug": "ventilation",
+    "icon": "ventilation",
+    "title": {
+      "fr": "Ventilation et climatisation",
+      "en": "Ventilation & air conditioning",
+      "ru": "Вентиляция и кондиционирование",
+      "pt": "Ventilação e ar condicionado"
+    },
+    "short": {
+      "fr": "Étude et installation pour appartements, maisons et bureaux.",
+      "en": "Design and installation for flats, houses and offices.",
+      "ru": "Проект и монтаж для квартир, домов и офисов.",
+      "pt": "Projeto e instalação para apartamentos, moradias e escritórios."
+    },
+    "body": {
+      "fr": [
+        "Nous concevons et installons des systèmes de ventilation et de climatisation pour appartements, maisons et bureaux — du simple climatiseur mural à la centrale de traitement d’air en toiture, réseau de gaines compris.",
+        "Résultat : un air sain et une température agréable toute l’année, avec des équipements discrets et bien intégrés."
+      ],
+      "en": [
+        "We design and install ventilation and air-conditioning systems for flats, houses and offices — from a single wall unit to rooftop air-handling units and full ductwork.",
+        "The result: fresh air and a comfortable temperature all year round, with quiet equipment fitted neatly into your space."
+      ],
+      "ru": [
+        "Проектируем и монтируем системы вентиляции и кондиционирования для квартир, домов и офисов — от настенного кондиционера до приточно-вытяжных установок на крыше с сетью воздуховодов.",
+        "Свежий воздух и комфортная температура круглый год — с тихим оборудованием, аккуратно вписанным в интерьер."
+      ],
+      "pt": [
+        "Projetamos e instalamos sistemas de ventilação e ar condicionado para apartamentos, moradias e escritórios — desde um simples aparelho de parede até unidades de tratamento de ar na cobertura, incluindo toda a rede de condutas.",
+        "O resultado: ar saudável e uma temperatura agradável durante todo o ano, com equipamentos silenciosos e bem integrados no espaço."
+      ]
+    },
+    "bullets": {
+      "fr": ["Étude adaptée à votre bâtiment", "Systèmes split, gainables et cassettes", "Centrales de traitement d’air et gaines"],
+      "en": ["Design tailored to your building", "Split, ducted and cassette systems", "Air-handling units and ductwork"],
+      "ru": ["Проект под ваше здание", "Сплит-, канальные и кассетные системы", "Приточно-вытяжные установки и воздуховоды"],
+      "pt": ["Projeto adaptado ao seu edifício", "Sistemas split, de condutas e de cassete", "Unidades de tratamento de ar e condutas"]
+    },
+    "images": [
+      { "src": "ventilation-01.jpg", "alt": { "fr": "Centrale de traitement d’air en toiture avec ses gaines", "en": "Rooftop air-handling unit with ductwork under a blue sky", "ru": "Приточно-вытяжная установка с воздуховодами на крыше", "pt": "Unidade de tratamento de ar na cobertura com as suas condutas, sob um céu azul" } },
+      { "src": "ventilation-02.jpg", "alt": { "fr": "Centrale de traitement d’air ouverte, filtres visibles", "en": "Air-handling unit with open service panels, showing its filters", "ru": "Приточно-вытяжная установка с открытыми панелями и фильтрами", "pt": "Unidade de tratamento de ar com os painéis abertos, filtros à vista" } },
+      { "src": "ventilation-03.jpg", "alt": { "fr": "Gaines isolées sur une toiture-terrasse", "en": "Insulated ductwork running across a flat roof", "ru": "Утеплённые воздуховоды на плоской кровле", "pt": "Condutas isoladas numa cobertura plana" } },
+      { "src": "ventilation-04.jpg", "alt": { "fr": "Technicien installant un climatiseur cassette au plafond", "en": "Technician installing a ceiling cassette air-conditioning unit", "ru": "Монтажник устанавливает кассетный кондиционер под потолком", "pt": "Técnico a instalar um ar condicionado de cassete no teto" } },
+      { "src": "ventilation-05.jpg", "alt": { "fr": "Climatiseur gainable avec pompe de relevage dans un faux plafond", "en": "Ducted air-conditioning unit with condensate pump in a ceiling void", "ru": "Канальный кондиционер с дренажным насосом в запотолочном пространстве", "pt": "Ar condicionado de condutas com bomba de condensados num teto falso" } },
+      { "src": "ventilation-06.jpg", "alt": { "fr": "Unité gainable et gaines souples au-dessus d’un faux plafond", "en": "Ducted unit and flexible ducts above a suspended ceiling", "ru": "Канальный блок и гибкие воздуховоды над подвесным потолком", "pt": "Unidade de condutas e condutas flexíveis acima de um teto falso" } },
+      { "src": "ventilation-07.jpg", "alt": { "fr": "Climatiseur mural split dans une pièce à vivre", "en": "Wall-mounted split air conditioner in a living room", "ru": "Настенный сплит-кондиционер в жилой комнате", "pt": "Ar condicionado split de parede numa sala de estar" } },
+      { "src": "ventilation-08.jpg", "alt": { "fr": "Climatiseur plafonnier près d’une fenêtre", "en": "Ceiling-mounted air-conditioning unit by a window", "ru": "Потолочный кондиционер у окна", "pt": "Ar condicionado de teto junto a uma janela" } },
+      { "src": "ventilation-09.jpg", "alt": { "fr": "Unité extérieure de climatisation sur console dans une cour", "en": "Outdoor air-conditioning unit on a bracket in a courtyard", "ru": "Наружный блок кондиционера на кронштейне во внутреннем дворе", "pt": "Unidade exterior de ar condicionado num suporte, num pátio interior" } },
+      { "src": "ventilation-10.jpg", "alt": { "fr": "Unité extérieure installée sur un toit en tuiles", "en": "Outdoor unit installed on a tiled roof", "ru": "Наружный блок на черепичной крыше", "pt": "Unidade exterior instalada num telhado de telha" } }
+    ]
+  }
+]

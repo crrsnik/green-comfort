@@ -1,0 +1,44 @@
+{
+  "_comment": "Company data. Everything marked TODO is a placeholder — replace before going live. Used by header, contact, footer and JSON-LD. In WordPress this becomes an ACF Options page.",
+  "name": "Green Comfort",
+  "url": "https://www.example.com",
+  "phone": {
+    "display": "+00 0 00 00 00 00",
+    "href": "+000000000000",
+    "_comment": "TODO: display = how it is shown; href = digits only with country code, used in tel: links"
+  },
+  "email": "greencomfort@mail.com",
+  "address": {
+    "street": "TODO Street 1",
+    "postalCode": "0000",
+    "city": "TODO City",
+    "region": "",
+    "country": "XX",
+    "_comment": "country = ISO 3166-1 alpha-2 code (FR, CH, BE, PT…)"
+  },
+  "hours": {
+    "fr": "Lun.–ven. 8 h – 18 h",
+    "en": "Mon–Fri 8:00–18:00",
+    "ru": "Пн–пт 8:00–18:00",
+    "schema": ["Mo-Fr 08:00-18:00"],
+    "_comment": "TODO: human-readable hours per language + schema.org openingHours format"
+  },
+  "areaServed": "TODO City and region",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "whatsapp": "",
+    "_comment": "Full URLs. Empty values are not rendered. WhatsApp: https://wa.me/<digits>"
+  },
+  "form": {
+    "endpoint": "https://formspree.io/f/YOUR_FORM_ID",
+    "_comment": "TODO: create a form at formspree.io and paste its endpoint. Any service accepting a POST with Accept: application/json works."
+  },
+  "privacyUrl": {
+    "fr": "#",
+    "en": "#",
+    "ru": "#",
+    "_comment": "TODO: link to the privacy policy page per language"
+  }
+}

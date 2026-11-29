@@ -1,0 +1,13 @@
+{#- Language switcher. Expects: lang, languages, t, langSwitchMod (optional BEM modifier).
+    WordPress (Polylang): pll_the_languages(['raw' => 1]) and loop over the result. -#}
+<nav class="lang-switch{% if langSwitchMod %} lang-switch--{{ langSwitchMod }}{% endif %}" aria-label="{{ t.ui.language }}">
+  <ul class="lang-switch__list">
+    {%- for l in languages %}
+    <li class="lang-switch__item">
+      <a class="lang-switch__link" href="{{ l.path }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang-link{% if l.code == lang.code %} aria-current="page"{% endif %}>
+        <span aria-hidden="true">{{ l.label }}</span><span class="visually-hidden">{{ l.name }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>

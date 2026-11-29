@@ -1,0 +1,176 @@
+/* =========================================================================
+   Design tokens — brand palette from the Green Comfort logo.
+   Light theme = :root. Dark theme = [data-theme="dark"] (set by the inline
+   head script) or prefers-color-scheme when JS is unavailable.
+   WordPress: enqueue first; could also map to theme.json "palette".
+   ========================================================================= */
+
+:root {
+  /* Brand constants (logo) */
+  --brand-forest: #1f4a3a;
+  --brand-leaf: #3e8a5f;
+  --brand-orange: #e8763a;
+  --brand-sky: #5aa9d6;
+  --brand-sage: #5b6f64;
+  --brand-cream: #f3efe6;
+  --brand-mint: #8fd3a6;
+
+  /* Surfaces */
+  --color-bg: #faf8f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1ede3;
+  --color-surface-inverse: #1f4a3a;
+  --color-on-inverse: #f3efe6;
+  --color-on-inverse-muted: #c9d6cf;
+
+  /* Text — contrast vs --color-bg: 15.1 / 6.2 */
+  --color-text: #17241e;
+  --color-text-muted: #4e6157;
+
+  /* Accents */
+  --color-brand: #1f4a3a;          /* 9.4:1 */
+  --color-brand-text: #2f7050;     /* 5.6:1 small green text */
+  --color-accent: #e8763a;         /* CTA fill, used with --color-on-accent */
+  --color-accent-hover: #d9672b;
+  --color-on-accent: #17241e;      /* 5.4:1 on orange */
+  --color-accent-text: #b0501c;    /* 4.9:1 orange as text */
+  --color-sky: #2a6a92;            /* 5.5:1 */
+  --color-primary: #1f4a3a;        /* dark button */
+  --color-primary-hover: #163a2d;
+  --color-on-primary: #ffffff;     /* 10:1 */
+
+  /* Lines */
+  --color-border: #ddd7ca;
+  --color-border-strong: #8a8373;  /* form controls: ≥3:1 vs bg / surface (WCAG 1.4.11) */
+  --color-focus: #2a6a92;
+
+  /* States */
+  --color-error: #b3261e;
+  --color-error-bg: #fbeceb;
+  --color-success: #2f7050;
+  --color-success-bg: #e6f2ea;
+
+  /* Logo (inline SVG classes) */
+  --logo-ink: #1f4a3a;
+  --logo-green: #3e8a5f;
+  --logo-muted: #5b6f64;
+  --logo-accent: #e8763a;
+  --logo-steam: #5aa9d6;
+
+  --shadow-sm: 0 1px 2px rgb(23 36 30 / 0.06);
+  --shadow-md: 0 1px 2px rgb(23 36 30 / 0.05), 0 8px 24px -8px rgb(23 36 30 / 0.14);
+  --shadow-lg: 0 2px 4px rgb(23 36 30 / 0.05), 0 24px 48px -16px rgb(23 36 30 / 0.22);
+  --header-bg: rgb(250 248 243 / 0.86);
+
+  /* Typography */
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* Layout */
+  --container: 76rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 4.25rem;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 500ms;
+
+  color-scheme: light;
+}
+
+/* Dark theme values — duplicated for the no-JS media query fallback. */
+:root[data-theme="dark"] {
+  --color-bg: #0f1a16;
+  --color-surface: #15241e;
+  --color-surface-alt: #1a2c25;
+  --color-surface-inverse: #1a2c25;
+  --color-on-inverse: #f3efe6;
+  --color-on-inverse-muted: #b4c3ba;
+  --color-text: #f3efe6;
+  --color-text-muted: #b4c3ba;
+  --color-brand: #8fd3a6;
+  --color-brand-text: #8fd3a6;
+  --color-accent: #f08a52;
+  --color-accent-hover: #f59c69;
+  --color-on-accent: #0f1a16;
+  --color-accent-text: #f4a06f;
+  --color-sky: #7cc0e6;
+  --color-primary: #8fd3a6;
+  --color-primary-hover: #a6dfb9;
+  --color-on-primary: #0f1a16;
+  --color-border: #2a4237;
+  --color-border-strong: #5b7468;
+  --color-focus: #7cc0e6;
+  --color-error: #ff9b8f;
+  --color-error-bg: #3a1d1a;
+  --color-success: #8fd3a6;
+  --color-success-bg: #18352a;
+  --logo-ink: #f3efe6;
+  --logo-green: #8fd3a6;
+  --logo-muted: #c9d6cf;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  --header-bg: rgb(15 26 22 / 0.86);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0f1a16;
+    --color-surface: #15241e;
+    --color-surface-alt: #1a2c25;
+    --color-surface-inverse: #1a2c25;
+    --color-on-inverse: #f3efe6;
+    --color-on-inverse-muted: #b4c3ba;
+    --color-text: #f3efe6;
+    --color-text-muted: #b4c3ba;
+    --color-brand: #8fd3a6;
+    --color-brand-text: #8fd3a6;
+    --color-accent: #f08a52;
+    --color-accent-hover: #f59c69;
+    --color-on-accent: #0f1a16;
+    --color-accent-text: #f4a06f;
+    --color-sky: #7cc0e6;
+    --color-primary: #8fd3a6;
+    --color-primary-hover: #a6dfb9;
+    --color-on-primary: #0f1a16;
+    --color-border: #2a4237;
+    --color-border-strong: #5b7468;
+    --color-focus: #7cc0e6;
+    --color-error: #ff9b8f;
+    --color-error-bg: #3a1d1a;
+    --color-success: #8fd3a6;
+    --color-success-bg: #18352a;
+    --logo-ink: #f3efe6;
+    --logo-green: #8fd3a6;
+    --logo-muted: #c9d6cf;
+    --header-bg: rgb(15 26 22 / 0.86);
+    color-scheme: dark;
+  }
+}

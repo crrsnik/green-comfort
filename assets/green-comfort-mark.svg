@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="112" viewBox="8 4 96 112">
+  <title>Green Comfort — знак</title>
+  <path d="M78 29 C71 22 86 17 79 9" fill="none" stroke="#5AA9D6" stroke-width="5" stroke-linecap="round"/>
+  <rect x="72" y="34" width="12" height="24" rx="2" fill="#1F4A3A"/>
+  <path d="M14 66 L56 30 L98 66 V104 Q98 110 92 110 H20 Q14 110 14 104 Z" fill="#1F4A3A" stroke="#1F4A3A" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="45" y="72" width="22" height="22" rx="5" fill="#E8763A"/>
+  <path d="M56 72 V94 M45 83 H67" stroke="#1F4A3A" stroke-width="3"/>
+</svg>

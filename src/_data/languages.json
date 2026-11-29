@@ -1,0 +1,6 @@
+[
+  { "code": "fr", "label": "FR", "name": "Français", "path": "/", "locale": "fr_FR", "default": true },
+  { "code": "en", "label": "EN", "name": "English", "path": "/en/", "locale": "en_GB" },
+  { "code": "ru", "label": "RU", "name": "Русский", "path": "/ru/", "locale": "ru_RU" },
+  { "code": "pt", "label": "PT", "name": "Português", "path": "/pt/", "locale": "pt_PT" }
+]

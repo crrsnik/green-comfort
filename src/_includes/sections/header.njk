@@ -1,0 +1,39 @@
+{#- WordPress: template-parts/header.php (menu → wp_nav_menu 'primary') -#}
+{% from "partials/macros.njk" import icon %}
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="{{ lang.path }}" aria-label="{{ t.ui.home }}">
+      {% include "brand/logo-compact.svg" %}
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.ui.nav.label }}" data-nav>
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="#services" data-nav-link>{{ t.ui.nav.services }}</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#why-us" data-nav-link>{{ t.ui.nav.why }}</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="#contact" data-nav-link>{{ t.ui.nav.contact }}</a></li>
+      </ul>
+      <div class="site-nav__extra">
+        {% set langSwitchMod = "menu" %}{% include "partials/lang-switcher.njk" %}
+        <a class="btn btn--accent site-nav__call" href="tel:{{ site.phone.href }}">{{ icon("phone") }}<span>{{ site.phone.display }}</span></a>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      {% include "partials/lang-menu.njk" %}
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle
+        data-label-dark="{{ t.ui.themeToDark }}" data-label-light="{{ t.ui.themeToLight }}"
+        aria-label="{{ t.ui.themeToDark }}">
+        {{ icon("moon", "theme-toggle__icon theme-toggle__icon--moon") }}
+        {{ icon("sun", "theme-toggle__icon theme-toggle__icon--sun") }}
+      </button>
+      <a class="btn btn--accent btn--sm site-header__call" href="tel:{{ site.phone.href }}">
+        {{ icon("phone") }}<span class="site-header__call-text"><span class="visually-hidden">{{ t.ui.call }}: </span>{{ site.phone.display }}</span>
+      </a>
+      <button class="icon-btn site-header__burger" type="button" aria-controls="site-nav" aria-expanded="false"
+        data-nav-toggle data-label-open="{{ t.ui.menuOpen }}" data-label-close="{{ t.ui.menuClose }}" aria-label="{{ t.ui.menuOpen }}">
+        {{ icon("menu", "site-header__burger-open") }}
+        {{ icon("close", "site-header__burger-close") }}
+      </button>
+    </div>
+  </div>
+</header>

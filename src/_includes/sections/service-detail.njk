@@ -1,0 +1,23 @@
+{#- One service. Expects: service, serviceIndex (1-based), serviceCount.
+    WordPress: template-parts/service-detail.php inside the CPT loop; images = ACF gallery field. -#}
+{% from "partials/macros.njk" import icon %}
+<section class="section service-detail{% if serviceIndex % 2 == 0 %} service-detail--reverse{% endif %}" id="{{ service.slug }}" aria-labelledby="{{ service.slug }}-title">
+  <div class="container service-detail__grid">
+    <div class="service-detail__content">
+      <p class="service-detail__index"><span class="service-detail__icon">{{ icon(service.icon) }}</span><span aria-hidden="true">{{ serviceIndex | pad2 }} / {{ serviceCount | pad2 }}</span></p>
+      <h2 class="service-detail__title" id="{{ service.slug }}-title">{{ service.title[lang.code] | typo(lang.code) }}</h2>
+      {%- for paragraph in service.body[lang.code] %}
+      <p class="service-detail__text">{{ paragraph | typo(lang.code) }}</p>
+      {%- endfor %}
+      <ul class="service-detail__bullets">
+        {%- for bullet in service.bullets[lang.code] %}
+        <li class="service-detail__bullet">{{ icon("check", "service-detail__bullet-icon") }}{{ bullet | typo(lang.code) }}</li>
+        {%- endfor %}
+      </ul>
+      <a class="link-arrow" href="#contact" data-prefill-service="{{ service.slug }}">{{ t.ui.serviceCta }}{{ icon("arrow-right", "link-arrow__icon") }}</a>
+    </div>
+    <div class="service-detail__media">
+      {% include "partials/carousel.njk" %}
+    </div>
+  </div>
+</section>

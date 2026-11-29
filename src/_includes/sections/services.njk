@@ -1,0 +1,26 @@
+{#- WordPress: template-parts/services.php — WP_Query over the `service` CPT, ordered by menu_order -#}
+{% from "partials/macros.njk" import icon %}
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ t.services.eyebrow }}</p>
+      <h2 class="section-head__title" id="services-title">{{ t.services.title | typo(lang.code) }}</h2>
+      <p class="section-head__lead">{{ t.services.intro | typo(lang.code) }}</p>
+    </header>
+    <ul class="services__grid">
+      {%- for service in services %}
+      <li class="services__item">
+        <a class="service-card" href="#{{ service.slug }}">
+          <span class="service-card__top">
+            <span class="service-card__icon">{{ icon(service.icon) }}</span>
+            <span class="service-card__num" aria-hidden="true">{{ loop.index | pad2 }}</span>
+          </span>
+          <h3 class="service-card__title">{{ service.title[lang.code] | typo(lang.code) }}</h3>
+          <p class="service-card__text">{{ service.short[lang.code] | typo(lang.code) }}</p>
+          <span class="service-card__more">{{ t.services.more }}{{ icon("arrow-down", "service-card__arrow") }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

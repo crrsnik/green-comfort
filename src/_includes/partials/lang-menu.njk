@@ -1,0 +1,24 @@
+{#- Language dropdown for the desktop header. Expects: lang, languages, t.
+    Native <details>, so it opens without JS; lang-menu.js adds outside-click / Escape / focus-out closing.
+    WordPress (Polylang): pll_the_languages(['raw' => 1]) and loop over the result. -#}
+{% from "partials/macros.njk" import icon %}
+<details class="lang-menu" data-lang-menu>
+  <summary class="lang-menu__toggle">
+    {{ icon("globe", "lang-menu__globe") }}
+    <span aria-hidden="true">{{ lang.label }}</span>
+    <span class="visually-hidden">{{ t.ui.language }}: {{ lang.name }}</span>
+    {{ icon("chevron-down", "lang-menu__chevron") }}
+  </summary>
+  <nav class="lang-menu__panel" aria-label="{{ t.ui.language }}">
+    <ul class="lang-menu__list">
+      {%- for l in languages %}
+      <li>
+        <a class="lang-menu__link" href="{{ l.path }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang-link{% if l.code == lang.code %} aria-current="page"{% endif %}>
+          <span class="lang-menu__name">{{ l.name }}</span>
+          <span class="lang-menu__code" aria-hidden="true">{{ l.label }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</details>

@@ -1,0 +1,30 @@
+{#- Photo carousel. Expects: service, lang, t. Works without JS (native swipe/scroll-snap); carousel.js adds arrows, dots, keys.
+    WordPress: template-parts/carousel.php, fed by the ACF gallery (alt = attachment alt per Polylang language). -#}
+{% from "partials/macros.njk" import icon %}
+{%- set total = service.images | length -%}
+<div class="carousel" data-carousel role="region" aria-roledescription="carousel"
+  aria-label="{{ t.ui.carousel.label | fmt({ title: service.title[lang.code] }) }}">
+  <div class="carousel__viewport" id="carousel-{{ service.slug }}" data-carousel-viewport tabindex="0">
+    <div class="carousel__track">
+      {%- for image in service.images %}
+      <div class="carousel__slide" data-carousel-slide role="group" aria-roledescription="slide"
+        aria-label="{{ t.ui.carousel.slide | fmt({ n: loop.index, total: total }) }}">
+        <img class="carousel__img" src="/assets/img/{{ image.src }}" alt="{{ image.alt[lang.code] }}"
+          sizes="(min-width: 1280px) 600px, (min-width: 960px) 48vw, calc(100vw - 2rem)">
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="carousel__controls">
+    <button class="carousel__btn" type="button" data-carousel-prev aria-controls="carousel-{{ service.slug }}" aria-label="{{ t.ui.carousel.prev }}">{{ icon("chevron-left") }}</button>
+    <div class="carousel__dots" role="group" aria-label="{{ t.ui.carousel.dots }}">
+      {%- for image in service.images %}
+      <button class="carousel__dot" type="button" data-carousel-dot="{{ loop.index0 }}" aria-controls="carousel-{{ service.slug }}"
+        aria-label="{{ t.ui.carousel.dot | fmt({ n: loop.index }) }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+      {%- endfor %}
+    </div>
+    <p class="carousel__counter" aria-hidden="true"><span data-carousel-current>01</span> / {{ total | pad2 }}</p>
+    <button class="carousel__btn" type="button" data-carousel-next aria-controls="carousel-{{ service.slug }}" aria-label="{{ t.ui.carousel.next }}">{{ icon("chevron-right") }}</button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+</div>

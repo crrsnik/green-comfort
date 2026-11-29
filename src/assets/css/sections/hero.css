@@ -1,0 +1,120 @@
+/* Hero — split layout: copy left, photo right on a precise 12-col grid */
+
+.hero {
+  padding-block: clamp(var(--space-6), 4vw, var(--space-8)) var(--space-section);
+  position: relative;
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero__content { display: grid; gap: var(--space-5); justify-items: start; }
+
+.hero__title {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  max-width: 16ch;
+}
+
+.hero__lead {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  max-width: 38rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+.hero__actions .btn { white-space: normal; text-align: center; }
+
+.hero__call { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.hero__call-link {
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  width: 100%;
+}
+.hero__fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+}
+.hero__fact-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-brand-text);
+  stroke-width: 2.5;
+}
+
+.hero__media {
+  position: relative;
+  margin-bottom: var(--space-5);
+}
+.hero__media picture,
+.hero__img {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+}
+/* Offset frame line behind the photo (desktop only — no room on small screens) */
+.hero__media::before {
+  display: none;
+  content: "";
+  position: absolute;
+  inset: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+}
+
+@media (min-width: 40rem) {
+  .hero__facts { grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-5); }
+  .hero__media picture,
+  .hero__img { aspect-ratio: 16 / 11; }
+}
+
+@media (min-width: 60rem) {
+  .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6); }
+  .hero__content { grid-column: 1 / span 7; }
+  .hero__media { grid-column: 8 / span 5; margin-bottom: 0; }
+  .hero__media picture,
+  .hero__img { aspect-ratio: 4 / 5; }
+  .hero__media::before { display: block; }
+}
+
+/* Gentle entrance. The headline, lead and photo are NOT animated: they are LCP candidates,
+   and starting them at opacity 0 delays (or hides) Largest Contentful Paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__eyebrow,
+  .hero__actions,
+  .hero__facts { animation: hero-rise 700ms var(--ease-out) both; }
+  .hero__actions { animation-delay: 120ms; }
+  .hero__facts { animation-delay: 220ms; }
+}
+@keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } }

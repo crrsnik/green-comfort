@@ -1,0 +1,48 @@
+{#- WordPress: template-parts/footer.php (menu → wp_nav_menu 'footer', contacts from ACF options) -#}
+{% from "partials/macros.njk" import icon %}
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="{{ lang.path }}" aria-label="{{ t.ui.home }}">{% include "brand/logo-compact.svg" %}</a>
+      <p class="site-footer__tagline">{{ t.footer.tagline | typo(lang.code) }}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-labelledby="footer-services">
+      <h2 class="site-footer__heading" id="footer-services">{{ t.footer.servicesTitle }}</h2>
+      <ul class="site-footer__list">
+        {%- for service in services %}
+        <li><a class="site-footer__link" href="#{{ service.slug }}">{{ service.title[lang.code] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">{{ t.footer.contactTitle }}</h2>
+      <ul class="site-footer__list">
+        <li><a class="site-footer__link" href="tel:{{ site.phone.href }}">{{ icon("phone", "site-footer__icon") }}{{ site.phone.display }}</a></li>
+        <li><a class="site-footer__link" href="mailto:{{ site.email }}">{{ icon("mail", "site-footer__icon") }}{{ site.email }}</a></li>
+        <li class="site-footer__text">{{ icon("pin", "site-footer__icon") }}<span>{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}</span></li>
+        <li class="site-footer__text">{{ icon("clock", "site-footer__icon") }}<span>{{ site.hours[lang.code] }}</span></li>
+      </ul>
+      {%- set hasSocial = site.social.facebook or site.social.instagram or site.social.linkedin or site.social.whatsapp %}
+      {%- if hasSocial %}
+      <ul class="site-footer__social" aria-label="{{ t.footer.social }}">
+        {%- for net in ["facebook", "instagram", "linkedin", "whatsapp"] %}{% if site.social[net] %}
+        <li><a class="icon-btn site-footer__social-link" href="{{ site.social[net] }}" rel="noopener" target="_blank" aria-label="{{ net | capitalize }}">{{ icon(net) }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">{{ t.footer.languageTitle }}</h2>
+      {% set langSwitchMod = "footer" %}{% include "partials/lang-switcher.njk" %}
+    </div>
+  </div>
+  <div class="site-footer__bar">
+    <div class="container site-footer__bottom">
+      <p>© {% year %} {{ site.name }}. {{ t.footer.rights }}</p>
+      <a class="site-footer__link" href="{{ site.privacyUrl[lang.code] }}">{{ t.footer.privacy }}</a>
+    </div>
+  </div>
+</footer>
