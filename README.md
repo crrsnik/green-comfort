@@ -33,7 +33,7 @@ For best performance, turn on **gzip/brotli** and **long cache headers** for `/a
 
 `scripts/build-brand.mjs` reads the original files in `/assets` and writes its results into `src/`. The regular build doesn't need to run it again. It:
 
-- **builds the logo set from `assets/green-comfort-horizontal.svg`** (lettering already outlined). The logo colours are swapped for CSS classes, so the inline logos switch with the theme. It produces:
+- **builds the logo set from `assets/logo2/green-comfort-horizontal.svg`** (lettering already outlined). The logo colours are swapped for CSS classes, so the inline logos switch with the theme. It produces:
   - `src/_includes/brand/logo-compact.svg`: header lockup, the house mark with "Green" / "Comfort" on two lines
   - `src/_includes/brand/logo-compact-tagline.svg`: footer lockup, the same with the tagline as a third line
   - `src/_includes/brand/logo-full.svg`: the full horizontal logo with the tagline (not used on the page at the moment)

@@ -2,7 +2,7 @@
  * One-off asset preparation. Run with `npm run brand` whenever files in /assets change.
  * Outputs are committed into /src, so the regular build does NOT depend on this script.
  *
- *  1. Builds the logo set from assets/green-comfort-horizontal.svg (lettering already outlined):
+ *  1. Builds the logo set from assets/logo2/green-comfort-horizontal.svg (lettering already outlined):
  *       - src/_includes/brand/logo-full.svg   → inline, themable via CSS classes (horizontal, with tagline)
  *       - src/_includes/brand/logo-compact.svg → inline, themable: mark + "Green" / "Comfort" on two lines (header)
  *       - src/_includes/brand/logo-compact-tagline.svg → same, with the tagline as a third line (footer)
@@ -27,9 +27,9 @@ await Promise.all(
 );
 
 /* ---------- 1. Logo ---------- */
-/* Source: assets/green-comfort-horizontal.svg (already outlined: house mark + "Green Comfort" + tagline).
+/* Source: assets/logo2/green-comfort-horizontal.svg (already outlined: house mark + "Green Comfort" + tagline).
    Coordinates below are in that file's 1230×400 viewBox. */
-const LOGO_SRC = await fs.readFile(path.join(SRC_ASSETS, 'green-comfort-horizontal.svg'), 'utf8');
+const LOGO_SRC = await fs.readFile(path.join(SRC_ASSETS, 'logo2', 'green-comfort-horizontal.svg'), 'utf8');
 const C = { ink: '#14306E', word: '#165A26', red: '#E8211D', blue: '#1E92EE' };
 
 // Mark = the transformed <g> before the lettering; lettering = two paths in <g fill="#165A26">.
