@@ -2,10 +2,10 @@
  * One-off asset preparation. Run with `npm run brand` whenever files in /assets change.
  * Outputs are committed into /src, so the regular build does NOT depend on this script.
  *
- *  1. Outlines the logo lettering (the original SVGs use @import'ed Google Fonts, which browsers
- *     block inside <img>), producing:
- *       - src/_includes/brand/logo-full.svg / logo-compact.svg  → inline, themable via CSS classes
- *       - src/assets/brand/logo.svg / logo-on-dark.svg            → static, hard-coded colours
+ *  1. Builds the logo set from assets/green-comfort-horizontal.svg (lettering already outlined):
+ *       - src/_includes/brand/logo-full.svg   → inline, themable via CSS classes (horizontal, with tagline)
+ *       - src/_includes/brand/logo-compact.svg → inline, themable: mark + "Green" / "Comfort" on two lines
+ *       - src/assets/brand/logo.svg / logo-on-dark.svg → static, hard-coded colours
  *  2. Favicon set from the mark (SVG with dark-mode media query + PNG sizes) and an OG image.
  *  3. Copies the Onest variable font (latin + cyrillic) into src/assets/fonts.
  *  4. Copies portfolio photos from /assets into src/assets/img with readable names
@@ -14,7 +14,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import opentype from 'opentype.js';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,135 +26,126 @@ await Promise.all(
 );
 
 /* ---------- 1. Logo ---------- */
-const loadFont = async (p) => {
-  const buf = await fs.readFile(p);
-  return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
-};
-const bricolage = await loadFont(nm('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff'));
-const fraunces = await loadFont(nm('@fontsource/fraunces/files/fraunces-latin-300-italic.woff'));
+/* Source: assets/green-comfort-horizontal.svg (already outlined: house mark + "Green Comfort" + tagline).
+   Coordinates below are in that file's 1230×400 viewBox. */
+const LOGO_SRC = await fs.readFile(path.join(SRC_ASSETS, 'green-comfort-horizontal.svg'), 'utf8');
+const C = { ink: '#14306E', word: '#165A26', red: '#E8211D', blue: '#1E92EE' };
 
-/** Lay out text glyph by glyph with kerning + letter-spacing (px), like SVG <text letter-spacing>. */
-function textPath(font, text, x, y, size, letterSpacing = 0) {
-  const glyphs = [...text].map((ch) => font.charToGlyph(ch));
-  const scale = size / font.unitsPerEm;
-  const p = new opentype.Path();
-  let cx = x;
-  glyphs.forEach((g, i) => {
-    p.extend(g.getPath(cx, y, size));
-    let adv = g.advanceWidth * scale;
-    if (i < glyphs.length - 1) adv += font.getKerningValue(g, glyphs[i + 1]) * scale;
-    cx += adv + letterSpacing;
-  });
-  return { d: p.toPathData(2), bbox: p.getBoundingBox() };
+// Mark = the transformed <g> before the lettering; lettering = two paths in <g fill="#165A26">.
+const markGroup = LOGO_SRC.match(/<g transform="[^"]+">[\s\S]*<\/g>(?=<g fill="#165A26">)/)?.[0];
+const [wordmarkD, taglineD] = [...LOGO_SRC.matchAll(/<path d="([^"]+)"\/>/g)].map((m) => m[1]).slice(-2);
+if (!markGroup || !wordmarkD || !taglineD) throw new Error('Unexpected logo SVG structure');
+
+/** Swap the logo's hard-coded colours for CSS classes (inline, themable) or other colours (static). */
+const recolor = (svg, colors) =>
+  colors
+    ? svg
+        .replaceAll(`"${C.ink}"`, `"${colors.ink}"`).replaceAll(`"${C.word}"`, `"${colors.word}"`)
+        .replaceAll(`"${C.red}"`, `"${colors.red}"`).replaceAll(`"${C.blue}"`, `"${colors.blue}"`)
+    : svg
+        .replaceAll(`fill="${C.ink}"`, 'class="gc-logo__ink"').replaceAll(`stroke="${C.ink}"`, 'class="gc-logo__ink-stroke"')
+        .replaceAll(`fill="${C.red}"`, 'class="gc-logo__red"').replaceAll(`stroke="${C.red}"`, 'class="gc-logo__red-stroke"')
+        .replaceAll(`fill="${C.blue}"`, 'class="gc-logo__blue"').replaceAll(`fill="${C.word}"`, 'class="gc-logo__word"');
+
+/** Pixel bounding box of an SVG fragment in the 1230×400 space (rasterised, so curves are exact). */
+async function bbox(fragment) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1230 400" width="2460" height="800">${fragment}</svg>`;
+  const { info } = await sharp(Buffer.from(svg)).flatten({ background: '#fff' }).trim({ threshold: 10 })
+    .toBuffer({ resolveWithObject: true });
+  const x = -info.trimOffsetLeft / 2, y = -info.trimOffsetTop / 2;
+  return { x, y, w: info.width / 2, h: info.height / 2, x2: x + info.width / 2, y2: y + info.height / 2 };
 }
 
-const green = textPath(bricolage, 'Green', 230, 100, 116, -4);
-const comfort = textPath(bricolage, 'Comfort', 230, 204, 116, -4);
-const tagline = textPath(fraunces, 'heating, water & fresh air', 232, 252, 28);
+// Split the wordmark into "Green" and "Comfort" at the widest horizontal gap between sub-paths.
+const subpaths = wordmarkD.match(/M[^M]+/g);
+const starts = subpaths.map((d) => parseFloat(d.slice(1)));
+const order = starts.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]);
+let split = 0, gap = 0;
+for (let i = 1; i < order.length; i++) if (order[i][0] - order[i - 1][0] > gap) { gap = order[i][0] - order[i - 1][0]; split = order[i][0]; }
+const greenD = subpaths.filter((_, i) => starts[i] < split).join('');
+const comfortD = subpaths.filter((_, i) => starts[i] >= split).join('');
 
-// Mark geometry (copied verbatim from assets/green-comfort-logo.svg)
-const markInner = (c) => `
-    <path class="${c.steam}" d="M78 29 C71 22 86 17 79 9" fill="none" stroke-width="5" stroke-linecap="round"${c.steamAttr}/>
-    <rect class="${c.ink}" x="72" y="34" width="12" height="24" rx="2"${c.inkFill}/>
-    <path class="${c.inkBoth}" d="M14 66 L56 30 L98 66 V104 Q98 110 92 110 H20 Q14 110 14 104 Z" stroke-width="6" stroke-linejoin="round"${c.inkBothAttr}/>
-    <rect class="${c.accent}" x="45" y="72" width="22" height="22" rx="5"${c.accentAttr}/>
-    <path class="${c.cross}" d="M56 72 V94 M45 83 H67" stroke-width="3"${c.crossAttr}/>`;
+const markBox = await bbox(markGroup);
+const greenBox = await bbox(`<path d="${greenD}"/>`);
+const comfortBox = await bbox(`<path d="${comfortD}"/>`);
+const fullBox = await bbox(LOGO_SRC.replace(/^<svg[^>]*>|<\/svg>\s*$/g, ''));
+const r = (n) => Math.round(n * 10) / 10;
 
-// Bounding boxes (mark: x 11..101, y 7..113 in local units → transformed)
-const tx = (v) => (v + 4) * 1.9 - 10;
-const ty = (v) => v * 1.9 + 31;
-const markBox = { x1: tx(11), y1: ty(6), x2: tx(101), y2: ty(113) };
-const pad = 4;
-const boxOf = (parts) => {
-  const x1 = Math.min(markBox.x1, ...parts.map((b) => b.x1)) - pad;
-  const y1 = Math.min(markBox.y1, ...parts.map((b) => b.y1)) - pad;
-  const x2 = Math.max(markBox.x2, ...parts.map((b) => b.x2)) + pad;
-  const y2 = Math.max(markBox.y2, ...parts.map((b) => b.y2)) + pad;
-  return [x1, y1, x2 - x1, y2 - y1].map((n) => Math.round(n));
-};
-const vbFull = boxOf([green.bbox, comfort.bbox, tagline.bbox]);
-const vbCompact = boxOf([green.bbox, comfort.bbox]);
+/* Compact lockup (header, footer): mark + "Green" / "Comfort" stacked on two lines. */
+const lineGap = 0.32 * greenBox.h;
+const blockH = greenBox.h * 2 + lineGap;
+const markScale = (blockH * 1.18) / markBox.h;
+const markW = markBox.w * markScale, markH = markBox.h * markScale;
+const textX = markW + 0.42 * greenBox.h;
+const textTop = (markH - blockH) / 2;
+const compactW = textX + Math.max(greenBox.w, comfortBox.w);
+const compactVb = [0, 0, r(compactW), r(markH)];
+const compactInner = `<g transform="scale(${r(markScale * 1000) / 1000}) translate(${r(-markBox.x)} ${r(-markBox.y)})">${markGroup}</g>
+  <g fill="${C.word}">
+    <path transform="translate(${r(textX - greenBox.x)} ${r(textTop - greenBox.y)})" d="${greenD}"/>
+    <path transform="translate(${r(textX - comfortBox.x)} ${r(textTop + greenBox.h + lineGap - greenBox.y)})" d="${comfortD}"/>
+  </g>`;
 
-const themable = {
-  steam: 'gc-logo__steam', steamAttr: '',
-  ink: 'gc-logo__ink', inkFill: '',
-  inkBoth: 'gc-logo__ink gc-logo__ink--stroke', inkBothAttr: '',
-  accent: 'gc-logo__accent', accentAttr: '',
-  cross: 'gc-logo__cross', crossAttr: '',
-};
-const fixed = (ink) => ({
-  steam: '', steamAttr: ' stroke="#5AA9D6"',
-  ink: '', inkFill: ` fill="${ink}"`,
-  inkBoth: '', inkBothAttr: ` fill="${ink}" stroke="${ink}"`,
-  accent: '', accentAttr: ' fill="#E8763A"',
-  cross: '', crossAttr: ` stroke="${ink}"`,
-});
-const clean = (s) => s.replace(/ class=""/g, '');
+/* Full horizontal logo (with tagline), trimmed to its content. */
+const pad = 6;
+const fullVb = [r(fullBox.x - pad), r(fullBox.y - pad), r(fullBox.w + 2 * pad), r(fullBox.h + 2 * pad)];
+const fullInner = LOGO_SRC.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '');
 
-function logoSvg({ vb, withTagline, colors }) {
-  const mark = `<g transform="translate(-10 31) scale(1.9)"><g transform="translate(4 0)">${markInner(colors ? fixed(colors.ink) : themable)}
-  </g></g>`;
-  const word = colors
-    ? `<path fill="${colors.green}" d="${green.d}"/><path fill="${colors.ink}" d="${comfort.d}"/>`
-    : `<path class="gc-logo__green" d="${green.d}"/><path class="gc-logo__word" d="${comfort.d}"/>`;
-  const tag = !withTagline ? '' : colors
-    ? `<path fill="${colors.muted}" d="${tagline.d}"/>`
-    : `<path class="gc-logo__tagline" d="${tagline.d}"/>`;
+function logoSvg({ vb, inner, full, colors }) {
   const attrs = colors
-    ? `xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}"`
-    : `class="gc-logo${withTagline ? ' gc-logo--full' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}" aria-hidden="true" focusable="false"`;
-  return clean(`<svg ${attrs}>${colors ? '<title>Green Comfort</title>' : ''}
-  ${mark}
-  ${word}${tag}
+    ? `xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${Math.round(vb[2])}" height="${Math.round(vb[3])}"`
+    : `class="gc-logo${full ? ' gc-logo--full' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${Math.round(vb[2])}" height="${Math.round(vb[3])}" aria-hidden="true" focusable="false"`;
+  return `<svg ${attrs}>${colors ? '<title>Green Comfort</title>' : ''}
+  ${recolor(inner, colors)}
 </svg>
-`);
+`;
 }
 
-const LIGHT = { ink: '#1F4A3A', green: '#3E8A5F', muted: '#5B6F64' };
-const DARK = { ink: '#F3EFE6', green: '#8FD3A6', muted: '#C9D6CF' };
-await fs.writeFile(out('_includes/brand/logo-full.svg'), logoSvg({ vb: vbFull, withTagline: true }));
-await fs.writeFile(out('_includes/brand/logo-compact.svg'), logoSvg({ vb: vbCompact, withTagline: false }));
-const logoLightStatic = logoSvg({ vb: vbFull, withTagline: true, colors: LIGHT });
+const LIGHT = C;
+const DARK = { ink: '#EEF2F8', word: '#8FD8A0', red: '#F0443D', blue: '#3AA3F5' };
+await fs.writeFile(out('_includes/brand/logo-full.svg'), logoSvg({ vb: fullVb, inner: fullInner, full: true }));
+await fs.writeFile(out('_includes/brand/logo-compact.svg'), logoSvg({ vb: compactVb, inner: compactInner }));
+const logoLightStatic = logoSvg({ vb: fullVb, inner: fullInner, colors: LIGHT });
 await fs.writeFile(out('assets/brand/logo.svg'), logoLightStatic);
-await fs.writeFile(out('assets/brand/logo-on-dark.svg'), logoSvg({ vb: vbFull, withTagline: true, colors: DARK }));
+await fs.writeFile(out('assets/brand/logo-on-dark.svg'), logoSvg({ vb: fullVb, inner: fullInner, colors: DARK }));
 
 /* ---------- 2. Favicons + OG ---------- */
-const markSvg = (ink) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 4 96 112" width="96" height="112">${markInner(fixed(ink))}</svg>`;
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 108 116">
-  <style>.i{fill:#1F4A3A;stroke:#1F4A3A}.c{stroke:#1F4A3A}@media (prefers-color-scheme:dark){.i{fill:#F3EFE6;stroke:#F3EFE6}.c{stroke:#F3EFE6}}</style>
-  <path d="M78 29 C71 22 86 17 79 9" fill="none" stroke="#5AA9D6" stroke-width="5" stroke-linecap="round"/>
-  <rect class="i" x="72" y="34" width="12" height="24" rx="2" stroke-width="0"/>
-  <path class="i" d="M14 66 L56 30 L98 66 V104 Q98 110 92 110 H20 Q14 110 14 104 Z" stroke-width="6" stroke-linejoin="round"/>
-  <rect x="45" y="72" width="22" height="22" rx="5" fill="#E8763A"/>
-  <path class="c" d="M56 72 V94 M45 83 H67" stroke-width="3"/>
+// Square viewBox around the mark (house + sun)
+const side = Math.max(markBox.w, markBox.h) + 8;
+const markVb = [r(markBox.x + markBox.w / 2 - side / 2), r(markBox.y + markBox.h / 2 - side / 2), r(side), r(side)];
+const markSvg = (colors) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markVb.join(' ')}" width="512" height="512">${recolor(markGroup, colors)}</svg>`;
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${markVb.join(' ')}">
+  <style>.i{fill:${C.ink}}.s{stroke:${C.ink}}@media (prefers-color-scheme:dark){.i{fill:${DARK.ink}}.s{stroke:${DARK.ink}}}</style>
+  ${markGroup.replaceAll(`fill="${C.ink}"`, 'class="i"').replaceAll(`stroke="${C.ink}"`, 'class="s"')}
 </svg>
 `;
 await fs.writeFile(out('assets/brand/favicon.svg'), faviconSvg);
 
 /** Mark centred on a square background. */
-async function squareIcon(size, file, { bg = '#FAF8F3', ink = '#1F4A3A', scale = 0.7 } = {}) {
+async function squareIcon(size, file, { bg = '#FFFFFF', scale = 0.8 } = {}) {
   const h = Math.round(size * scale);
-  const mark = await sharp(Buffer.from(markSvg(ink)), { density: 600 }).resize({ height: h }).png().toBuffer();
+  const mark = await sharp(Buffer.from(markSvg(LIGHT)), { density: 300 }).resize({ height: h }).png().toBuffer();
   await sharp({ create: { width: size, height: size, channels: 4, background: bg } })
     .composite([{ input: mark, gravity: 'center' }])
     .png()
     .toFile(out('assets/brand', file));
 }
-await squareIcon(32, 'favicon-32.png', { bg: { r: 0, g: 0, b: 0, alpha: 0 }, scale: 0.94 });
+await squareIcon(32, 'favicon-32.png', { bg: { r: 0, g: 0, b: 0, alpha: 0 }, scale: 1 });
 await squareIcon(180, 'apple-touch-icon.png');
 await squareIcon(192, 'icon-192.png');
 await squareIcon(512, 'icon-512.png');
-await squareIcon(512, 'icon-maskable-512.png', { scale: 0.55 });
+await squareIcon(512, 'icon-maskable-512.png', { scale: 0.6 });
 
-// OG image 1200×630: logo on warm paper + hero photo
+// OG image 1200×630: logo on light background + hero photo
 {
   const photo = await sharp(path.join(SRC_ASSETS, 'photo_2026-11-18 17.08.07.jpeg')).rotate()
     .resize(480, 630, { fit: 'cover', position: 'attention' }).toBuffer();
   const logo = await sharp(Buffer.from(logoLightStatic), { density: 300 }).resize({ width: 600 }).png().toBuffer();
   const bar = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="630">
-    <rect x="80" y="440" width="64" height="6" fill="#E8763A"/><rect x="152" y="440" width="32" height="6" fill="#5AA9D6"/></svg>`);
-  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#FAF8F3' } })
-    .composite([{ input: logo, left: 70, top: 170 }, { input: bar, left: 0, top: 0 }, { input: photo, left: 720, top: 0 }])
+    <rect x="80" y="460" width="64" height="6" fill="${C.red}"/><rect x="152" y="460" width="32" height="6" fill="${C.blue}"/></svg>`);
+  await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#F6F8FB' } })
+    .composite([{ input: logo, left: 60, top: 200 }, { input: bar, left: 0, top: 0 }, { input: photo, left: 720, top: 0 }])
     .jpeg({ quality: 84, mozjpeg: true })
     .toFile(out('assets/brand/og-image.jpg'));
 }
@@ -213,4 +203,4 @@ for (const [dest, src] of Object.entries(photos)) {
     .toFile(out('assets/img', dest));
 }
 
-console.log('Brand assets ready.', { vbFull, vbCompact, photos: Object.keys(photos).length });
+console.log('Brand assets ready.', { fullVb, compactVb, markVb, photos: Object.keys(photos).length });
