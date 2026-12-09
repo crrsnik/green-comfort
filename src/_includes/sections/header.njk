@@ -27,7 +27,7 @@
         {{ icon("moon", "theme-toggle__icon theme-toggle__icon--moon") }}
         {{ icon("sun", "theme-toggle__icon theme-toggle__icon--sun") }}
       </button>
-      <a class="btn btn--accent btn--sm site-header__call" href="tel:{{ site.phone.href }}">
+      <a class="btn btn--accent btn--sm site-header__call" href="tel:{{ site.phone.href }}" title="{{ site.phone.display }}">
         {{ icon("phone") }}<span class="site-header__call-text"><span class="visually-hidden">{{ t.ui.call }}: </span>{{ site.phone.display }}</span>
       </a>
       <button class="icon-btn site-header__burger" type="button" aria-controls="site-nav" aria-expanded="false"

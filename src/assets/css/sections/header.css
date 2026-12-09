@@ -48,8 +48,14 @@
 [data-theme="dark"] .theme-toggle__icon--sun { display: block; }
 [data-theme="dark"] .theme-toggle__icon--moon { display: none; }
 
-/* Phone CTA: icon-only on small screens */
-.site-header__call { padding-inline: 0.75rem; }
+/* Phone CTA: round icon-only button (number for screen readers + tooltip) */
+.site-header__call {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.site-header__call .icon { width: 1.25rem; height: 1.25rem; }
 .site-header__call-text {
   position: absolute;
   width: 1px;
@@ -213,6 +219,4 @@
   .site-header__burger,
   .js .site-header__burger { display: none; }
   .lang-menu { display: block; margin-right: var(--space-1); }
-  .site-header__call { padding-inline: 1rem; }
-  .site-header__call-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
