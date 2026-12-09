@@ -15,5 +15,36 @@
       </li>
       {%- endfor %}
     </ul>
+
+    {#- Clients: logos in floating "bubbles", small air bubbles rising behind (decorative, CSS only).
+        Data: src/_data/clients.json. WordPress: ACF repeater (logo, name, url). -#}
+    {%- if clients | length %}
+    <div class="clients">
+      <div class="clients__air" aria-hidden="true">
+        {%- set dots = [
+          [6, 14, 11, 0, "mint", 22], [18, 8, 9, -4, "sky", 70], [31, 18, 13, -8, "warm", 40],
+          [47, 10, 10, -2, "mint", 85], [58, 22, 15, -11, "sky", 15], [71, 9, 8, -6, "warm", 60],
+          [83, 16, 12, -3, "mint", 35], [93, 11, 10, -9, "sky", 78]
+        ] %}
+        {%- for d in dots %}
+        <span class="clients__dot clients__dot--{{ d[4] }}" style="--x:{{ d[0] }}%;--s:{{ d[1] }}px;--d:{{ d[2] }}s;--delay:{{ d[3] }}s;--y:{{ d[5] }}%"></span>
+        {%- endfor %}
+      </div>
+      <div class="clients__intro">
+        <p class="eyebrow">{{ t.why.clients.eyebrow }}</p>
+        <p class="clients__text">{{ t.why.clients.text | typo(lang.code) }}</p>
+      </div>
+      <ul class="clients__list" aria-label="{{ t.why.clients.eyebrow }}">
+        {%- for c in clients %}
+        <li class="client-bubble">
+          {%- if c.url %}<a class="client-bubble__link" href="{{ c.url }}" rel="noopener" target="_blank">{% endif -%}
+          <img class="client-bubble__logo" src="/assets/img/{{ c.logo }}" alt="{{ c.name }}" width="512" height="512"
+            sizes="10rem" eleventy:widths="200,400" eleventy:formats="avif,webp,png">
+          {%- if c.url %}</a>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
   </div>
 </section>

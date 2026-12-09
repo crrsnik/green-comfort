@@ -47,7 +47,8 @@
       { "icon": "shield", "title": "Guaranteed work", "text": "Our installation work and the equipment we fit are both covered by warranty." },
       { "icon": "expertise", "title": "Broad expertise", "text": "Climate systems, renewable energy and electrical work — one team that sees the whole picture." },
       { "icon": "clean", "title": "A clean site", "text": "We protect your home while we work and tidy up before we leave." }
-    ]
+    ],
+    "clients": { "eyebrow": "They trust us", "text": "Demanding businesses trust us with the comfort of their premises." }
   },
   "process": {
     "eyebrow": "Our process",

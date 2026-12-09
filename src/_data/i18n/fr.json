@@ -47,7 +47,8 @@
       { "icon": "shield", "title": "Garantie", "text": "Notre installation et le matériel posé sont couverts par une garantie." },
       { "icon": "expertise", "title": "Une expertise complète", "text": "Génie climatique, énergies renouvelables et électricité : une seule équipe qui voit l’ensemble." },
       { "icon": "clean", "title": "Un chantier propre", "text": "Nous protégeons les lieux pendant les travaux et nettoyons avant de partir." }
-    ]
+    ],
+    "clients": { "eyebrow": "Ils nous font confiance", "text": "Des entreprises exigeantes nous confient le confort de leurs locaux." }
   },
   "process": {
     "eyebrow": "Notre méthode",

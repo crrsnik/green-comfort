@@ -47,7 +47,8 @@
       { "icon": "shield", "title": "Garantia", "text": "A nossa instalação e o equipamento colocado estão cobertos por garantia." },
       { "icon": "expertise", "title": "Competência completa", "text": "Climatização, energias renováveis e eletricidade: uma só equipa que vê o conjunto." },
       { "icon": "clean", "title": "Uma obra limpa", "text": "Protegemos o espaço durante os trabalhos e limpamos tudo antes de sair." }
-    ]
+    ],
+    "clients": { "eyebrow": "Confiam em nós", "text": "Empresas exigentes confiam-nos o conforto das suas instalações." }
   },
   "process": {
     "eyebrow": "O nosso método",
