@@ -15,7 +15,7 @@ pageSlug: privacy/
 {%- set navBase = lang.path -%}
 {%- set vars = {
   company: site.name,
-  address: site.address.street + ", " + site.address.postalCode + " " + site.address.city,
+  address: site.address.street + ", " + site.address.postalCode + " " + site.address.city + ", " + site.address.countryName[lang.code],
   email: '<a href="mailto:' + site.email + '">' + site.email + '</a>',
   phone: '<a href="tel:' + site.phone.href + '">' + site.phone.display + '</a>'
 } -%}

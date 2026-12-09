@@ -29,7 +29,7 @@
         </div>
         <div class="contact__row">
           <dt class="contact__label">{{ icon("pin", "contact__icon") }}{{ t.contact.labels.address }}</dt>
-          <dd class="contact__value"><address class="contact__address">{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}</address></dd>
+          <dd class="contact__value"><address class="contact__address">{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, {{ site.address.countryName[lang.code] }}</address></dd>
         </div>
       </dl>
     </div>

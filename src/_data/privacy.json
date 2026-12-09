@@ -12,7 +12,10 @@
       {
         "id": "controller",
         "title": "Qui est responsable de vos données",
-        "paragraphs": ["Le responsable du traitement est <strong>{company}</strong>, {address}. Pour toute question sur vos données, écrivez-nous à {email} ou appelez le {phone}."]
+        "paragraphs": [
+          "Le responsable du traitement est <strong>{company}</strong>, {address}. Pour toute question sur vos données, écrivez-nous à {email} ou appelez le {phone}.",
+          "Nous traitons vos données conformément à la loi fédérale suisse sur la protection des données (LPD) et, lorsqu’il s’applique, au Règlement général sur la protection des données de l’UE (RGPD)."
+        ]
       },
       {
         "id": "data",
@@ -23,7 +26,9 @@
           "<strong>Visite et devis :</strong> l’adresse du chantier et les informations techniques nécessaires pour établir le devis et réaliser les travaux.",
           "<strong>Données techniques :</strong> lors de chaque visite, notre hébergeur enregistre automatiquement des journaux techniques (adresse IP, type de navigateur, page consultée, date et heure) afin d’assurer la sécurité et le bon fonctionnement du site."
         ],
-        "after": ["Ce site n’utilise ni cookies publicitaires, ni outils de mesure d’audience, ni réseaux sociaux intégrés. Seul votre choix de thème (clair ou sombre) est mémorisé dans votre navigateur ; cette information reste sur votre appareil et ne nous est pas transmise."]
+        "after": [
+          "Ce site n’utilise ni cookies publicitaires, ni outils de mesure d’audience, ni réseaux sociaux intégrés. Seul votre choix de thème (clair ou sombre) est mémorisé dans votre navigateur ; cette information reste sur votre appareil et ne nous est pas transmise."
+        ]
       },
       {
         "id": "purposes",
@@ -34,23 +39,31 @@
           "Respecter nos obligations comptables et fiscales — obligation légale (art. 6, par. 1, let. c).",
           "Protéger le site contre les abus et les pannes — notre intérêt légitime (art. 6, par. 1, let. f)."
         ],
-        "after": ["Nous n’utilisons pas vos données pour de la prospection commerciale sans votre accord distinct, nous ne les vendons pas et nous ne prenons aucune décision automatisée à votre sujet."]
+        "after": [
+          "Nous n’utilisons pas vos données pour de la prospection commerciale sans votre accord distinct, nous ne les vendons pas et nous ne prenons aucune décision automatisée à votre sujet."
+        ]
       },
       {
         "id": "recipients",
         "title": "Qui y a accès",
-        "paragraphs": ["Seule l’équipe de {company} qui traite votre demande a accès à vos données. Nous faisons appel à quelques prestataires techniques qui agissent uniquement sur nos instructions et sont tenus à la confidentialité :"],
+        "paragraphs": [
+          "Seule l’équipe de {company} qui traite votre demande a accès à vos données. Nous faisons appel à quelques prestataires techniques qui agissent uniquement sur nos instructions et sont tenus à la confidentialité :"
+        ],
         "list": [
           "l’hébergement du site (Google Firebase Hosting) ;",
           "la transmission des messages du formulaire (Formspree) ;",
           "notre service de messagerie électronique."
         ],
-        "after": ["Vos données peuvent aussi être communiquées aux autorités lorsque la loi l’exige."]
+        "after": [
+          "Vos données peuvent aussi être communiquées aux autorités lorsque la loi l’exige."
+        ]
       },
       {
         "id": "transfers",
-        "title": "Transferts hors de l’Europe",
-        "paragraphs": ["Certains de ces prestataires peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne."]
+        "title": "Transferts hors de Suisse et de l’Europe",
+        "paragraphs": [
+          "Certains de ces prestataires peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par le Swiss-U.S. Data Privacy Framework et son équivalent européen, ou par des clauses contractuelles types reconnues par le PFPDT et la Commission européenne."
+        ]
       },
       {
         "id": "retention",
@@ -64,22 +77,31 @@
       {
         "id": "rights",
         "title": "Vos droits",
-        "paragraphs": ["Vous pouvez à tout moment demander l’accès à vos données, leur rectification ou leur suppression, la limitation de leur traitement ou leur portabilité, et vous opposer à leur traitement. Lorsque le traitement repose sur votre consentement, vous pouvez le retirer à tout moment, sans que cela remette en cause ce qui a été fait auparavant.", "Pour exercer ces droits, écrivez-nous à {email}. Nous répondons dans un délai d’un mois au plus. Nous pourrons vous demander de confirmer votre identité."]
+        "paragraphs": [
+          "Vous pouvez à tout moment demander l’accès à vos données, leur rectification ou leur suppression, la limitation de leur traitement ou leur portabilité, et vous opposer à leur traitement. Lorsque le traitement repose sur votre consentement, vous pouvez le retirer à tout moment, sans que cela remette en cause ce qui a été fait auparavant.",
+          "Pour exercer ces droits, écrivez-nous à {email}. Nous répondons dans un délai d’un mois au plus. Nous pourrons vous demander de confirmer votre identité."
+        ]
       },
       {
         "id": "complaint",
         "title": "Réclamation",
-        "paragraphs": ["Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de l’autorité de protection des données de votre pays — par exemple la CNIL en France, la CNPD au Portugal ou le PFPDT en Suisse. N’hésitez pas à nous contacter d’abord : nous ferons tout pour trouver une solution."]
+        "paragraphs": [
+          "Si vous estimez que vos droits ne sont pas respectés, vous pouvez vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT) ou, si vous résidez dans l’Union européenne, à l’autorité de protection des données de votre pays (par exemple la CNIL en France). N’hésitez pas à nous contacter d’abord : nous ferons tout pour trouver une solution."
+        ]
       },
       {
         "id": "security",
         "title": "Sécurité",
-        "paragraphs": ["Le site est servi exclusivement en HTTPS, et l’accès à vos données est limité aux personnes qui en ont besoin pour traiter votre demande."]
+        "paragraphs": [
+          "Le site est servi exclusivement en HTTPS, et l’accès à vos données est limité aux personnes qui en ont besoin pour traiter votre demande."
+        ]
       },
       {
         "id": "changes",
         "title": "Modifications",
-        "paragraphs": ["Nous pouvons mettre à jour cette politique, par exemple si nous changeons de prestataire. La date de la dernière mise à jour figure en haut de cette page."]
+        "paragraphs": [
+          "Nous pouvons mettre à jour cette politique, par exemple si nous changeons de prestataire. La date de la dernière mise à jour figure en haut de cette page."
+        ]
       }
     ]
   },
@@ -95,7 +117,10 @@
       {
         "id": "controller",
         "title": "Who is responsible for your data",
-        "paragraphs": ["The data controller is <strong>{company}</strong>, {address}. If you have any questions about your data, email us at {email} or call {phone}."]
+        "paragraphs": [
+          "The data controller is <strong>{company}</strong>, {address}. If you have any questions about your data, email us at {email} or call {phone}.",
+          "We process your data in accordance with the Swiss Federal Act on Data Protection (FADP) and, where it applies, the EU General Data Protection Regulation (GDPR)."
+        ]
       },
       {
         "id": "data",
@@ -106,7 +131,9 @@
           "<strong>Site visit and quote:</strong> the address of the property and the technical details needed to prepare the quote and carry out the work.",
           "<strong>Technical data:</strong> on every visit, our hosting provider automatically records technical logs (IP address, browser type, page visited, date and time) to keep the website secure and working."
         ],
-        "after": ["This website does not use advertising cookies, analytics tools or embedded social media. Only your theme choice (light or dark) is stored in your browser; it stays on your device and is never sent to us."]
+        "after": [
+          "This website does not use advertising cookies, analytics tools or embedded social media. Only your theme choice (light or dark) is stored in your browser; it stays on your device and is never sent to us."
+        ]
       },
       {
         "id": "purposes",
@@ -117,23 +144,31 @@
           "To meet our accounting and tax obligations — legal obligation (Art. 6(1)(c)).",
           "To protect the website against abuse and outages — our legitimate interest (Art. 6(1)(f))."
         ],
-        "after": ["We do not use your data for marketing without your separate consent, we do not sell it, and we make no automated decisions about you."]
+        "after": [
+          "We do not use your data for marketing without your separate consent, we do not sell it, and we make no automated decisions about you."
+        ]
       },
       {
         "id": "recipients",
         "title": "Who has access to it",
-        "paragraphs": ["Only the {company} team handling your enquiry has access to your data. We use a few technical service providers who act only on our instructions and are bound by confidentiality:"],
+        "paragraphs": [
+          "Only the {company} team handling your enquiry has access to your data. We use a few technical service providers who act only on our instructions and are bound by confidentiality:"
+        ],
         "list": [
           "website hosting (Google Firebase Hosting);",
           "delivery of contact form messages (Formspree);",
           "our email service."
         ],
-        "after": ["Your data may also be disclosed to the authorities where the law requires it."]
+        "after": [
+          "Your data may also be disclosed to the authorities where the law requires it."
+        ]
       },
       {
         "id": "transfers",
-        "title": "Transfers outside Europe",
-        "paragraphs": ["Some of these providers may process data in the United States. Such transfers are covered by the EU–US Data Privacy Framework or by the European Commission’s standard contractual clauses."]
+        "title": "Transfers outside Switzerland and Europe",
+        "paragraphs": [
+          "Some of these providers may process data in the United States. Such transfers are covered by the Swiss–US Data Privacy Framework and its EU counterpart, or by standard contractual clauses recognised by the FDPIC and the European Commission."
+        ]
       },
       {
         "id": "retention",
@@ -147,22 +182,31 @@
       {
         "id": "rights",
         "title": "Your rights",
-        "paragraphs": ["You can ask at any time to access, correct or delete your data, to restrict its processing or receive it in a portable format, and you can object to its processing. Where processing is based on your consent, you can withdraw it at any time; this does not affect anything done before.", "To exercise these rights, email us at {email}. We reply within one month at most. We may ask you to confirm your identity."]
+        "paragraphs": [
+          "You can ask at any time to access, correct or delete your data, to restrict its processing or receive it in a portable format, and you can object to its processing. Where processing is based on your consent, you can withdraw it at any time; this does not affect anything done before.",
+          "To exercise these rights, email us at {email}. We reply within one month at most. We may ask you to confirm your identity."
+        ]
       },
       {
         "id": "complaint",
         "title": "Complaints",
-        "paragraphs": ["If you believe your rights have not been respected, you can lodge a complaint with the data protection authority in your country — for example the CNIL in France, the CNPD in Portugal or the FDPIC in Switzerland. Please feel free to contact us first: we will do our best to resolve it."]
+        "paragraphs": [
+          "If you believe your rights have not been respected, you can contact the Federal Data Protection and Information Commissioner (FDPIC) or, if you live in the European Union, the data protection authority in your country (for example the CNIL in France). Please feel free to contact us first: we will do our best to resolve it."
+        ]
       },
       {
         "id": "security",
         "title": "Security",
-        "paragraphs": ["The website is served over HTTPS only, and access to your data is limited to the people who need it to handle your enquiry."]
+        "paragraphs": [
+          "The website is served over HTTPS only, and access to your data is limited to the people who need it to handle your enquiry."
+        ]
       },
       {
         "id": "changes",
         "title": "Changes",
-        "paragraphs": ["We may update this policy, for example if we change service providers. The date of the latest update is shown at the top of this page."]
+        "paragraphs": [
+          "We may update this policy, for example if we change service providers. The date of the latest update is shown at the top of this page."
+        ]
       }
     ]
   },
@@ -178,7 +222,10 @@
       {
         "id": "controller",
         "title": "Кто отвечает за ваши данные",
-        "paragraphs": ["Оператор персональных данных — <strong>{company}</strong>, {address}. По любым вопросам о ваших данных пишите на {email} или звоните по номеру {phone}."]
+        "paragraphs": [
+          "Оператор персональных данных — <strong>{company}</strong>, {address}. По любым вопросам о ваших данных пишите на {email} или звоните по номеру {phone}.",
+          "Мы обрабатываем данные в соответствии с Федеральным законом Швейцарии о защите данных (FADP) и, если он применим, с Общим регламентом ЕС по защите данных (GDPR)."
+        ]
       },
       {
         "id": "data",
@@ -189,7 +236,9 @@
           "<strong>Выезд и смета:</strong> адрес объекта и технические сведения, необходимые для расчёта сметы и выполнения работ.",
           "<strong>Технические данные:</strong> при каждом посещении наш хостинг-провайдер автоматически записывает технические журналы (IP-адрес, тип браузера, открытая страница, дата и время), чтобы обеспечить безопасность и работу сайта."
         ],
-        "after": ["Сайт не использует рекламные cookie, счётчики посещаемости и встроенные виджеты соцсетей. В браузере сохраняется только выбранная тема (светлая или тёмная) — эта настройка остаётся на вашем устройстве и нам не передаётся."]
+        "after": [
+          "Сайт не использует рекламные cookie, счётчики посещаемости и встроенные виджеты соцсетей. В браузере сохраняется только выбранная тема (светлая или тёмная) — эта настройка остаётся на вашем устройстве и нам не передаётся."
+        ]
       },
       {
         "id": "purposes",
@@ -200,23 +249,31 @@
           "Чтобы выполнять требования бухгалтерского и налогового учёта — обязанность по закону (ст. 6(1)(c)).",
           "Чтобы защищать сайт от злоупотреблений и сбоев — наш законный интерес (ст. 6(1)(f))."
         ],
-        "after": ["Мы не используем ваши данные для рекламных рассылок без отдельного согласия, не продаём их и не принимаем в отношении вас автоматизированных решений."]
+        "after": [
+          "Мы не используем ваши данные для рекламных рассылок без отдельного согласия, не продаём их и не принимаем в отношении вас автоматизированных решений."
+        ]
       },
       {
         "id": "recipients",
         "title": "Кто имеет к ним доступ",
-        "paragraphs": ["Доступ к вашим данным есть только у сотрудников {company}, которые работают с вашей заявкой. Мы пользуемся услугами нескольких технических подрядчиков; они действуют только по нашим указаниям и обязаны соблюдать конфиденциальность:"],
+        "paragraphs": [
+          "Доступ к вашим данным есть только у сотрудников {company}, которые работают с вашей заявкой. Мы пользуемся услугами нескольких технических подрядчиков; они действуют только по нашим указаниям и обязаны соблюдать конфиденциальность:"
+        ],
         "list": [
           "хостинг сайта (Google Firebase Hosting);",
           "доставка сообщений из формы заявки (Formspree);",
           "наш почтовый сервис."
         ],
-        "after": ["Данные также могут быть переданы государственным органам, если этого требует закон."]
+        "after": [
+          "Данные также могут быть переданы государственным органам, если этого требует закон."
+        ]
       },
       {
         "id": "transfers",
-        "title": "Передача за пределы Европы",
-        "paragraphs": ["Некоторые из этих подрядчиков могут обрабатывать данные в США. Такая передача осуществляется в рамках Data Privacy Framework (соглашения ЕС и США о защите данных) или на основании стандартных договорных положений Европейской комиссии."]
+        "title": "Передача за пределы Швейцарии и Европы",
+        "paragraphs": [
+          "Некоторые из этих подрядчиков могут обрабатывать данные в США. Такая передача осуществляется в рамках Swiss–US Data Privacy Framework и аналогичного соглашения ЕС или на основании стандартных договорных положений, признанных FDPIC и Европейской комиссией."
+        ]
       },
       {
         "id": "retention",
@@ -230,22 +287,31 @@
       {
         "id": "rights",
         "title": "Ваши права",
-        "paragraphs": ["Вы в любой момент можете запросить доступ к своим данным, их исправление или удаление, ограничение обработки или получение данных в переносимом формате, а также возразить против обработки. Если обработка основана на вашем согласии, вы можете отозвать его в любое время; это не влияет на законность обработки до отзыва.", "Чтобы воспользоваться этими правами, напишите нам на {email}. Мы ответим не позднее чем через месяц. Возможно, мы попросим подтвердить вашу личность."]
+        "paragraphs": [
+          "Вы в любой момент можете запросить доступ к своим данным, их исправление или удаление, ограничение обработки или получение данных в переносимом формате, а также возразить против обработки. Если обработка основана на вашем согласии, вы можете отозвать его в любое время; это не влияет на законность обработки до отзыва.",
+          "Чтобы воспользоваться этими правами, напишите нам на {email}. Мы ответим не позднее чем через месяц. Возможно, мы попросим подтвердить вашу личность."
+        ]
       },
       {
         "id": "complaint",
         "title": "Жалобы",
-        "paragraphs": ["Если вы считаете, что ваши права нарушены, вы можете подать жалобу в орган по защите данных вашей страны — например, CNIL во Франции, CNPD в Португалии или FDPIC в Швейцарии. Но сначала, пожалуйста, напишите нам — мы постараемся решить вопрос."]
+        "paragraphs": [
+          "Если вы считаете, что ваши права нарушены, вы можете обратиться к Федеральному уполномоченному по защите данных и информации Швейцарии (FDPIC) или, если вы живёте в Евросоюзе, в орган по защите данных вашей страны (например, CNIL во Франции). Но сначала, пожалуйста, напишите нам — мы постараемся решить вопрос."
+        ]
       },
       {
         "id": "security",
         "title": "Безопасность",
-        "paragraphs": ["Сайт работает только по защищённому протоколу HTTPS, а доступ к вашим данным есть лишь у тех, кому он нужен для работы с вашей заявкой."]
+        "paragraphs": [
+          "Сайт работает только по защищённому протоколу HTTPS, а доступ к вашим данным есть лишь у тех, кому он нужен для работы с вашей заявкой."
+        ]
       },
       {
         "id": "changes",
         "title": "Изменения",
-        "paragraphs": ["Мы можем обновлять эту политику — например, если сменим подрядчика. Дата последнего обновления указана в начале страницы."]
+        "paragraphs": [
+          "Мы можем обновлять эту политику — например, если сменим подрядчика. Дата последнего обновления указана в начале страницы."
+        ]
       }
     ]
   },
@@ -261,7 +327,10 @@
       {
         "id": "controller",
         "title": "Quem é responsável pelos seus dados",
-        "paragraphs": ["O responsável pelo tratamento é a <strong>{company}</strong>, {address}. Para qualquer questão sobre os seus dados, escreva-nos para {email} ou ligue para o {phone}."]
+        "paragraphs": [
+          "O responsável pelo tratamento é a <strong>{company}</strong>, {address}. Para qualquer questão sobre os seus dados, escreva-nos para {email} ou ligue para o {phone}.",
+          "Tratamos os seus dados de acordo com a lei federal suíça de proteção de dados (LPD) e, quando aplicável, com o Regulamento Geral sobre a Proteção de Dados da UE (RGPD)."
+        ]
       },
       {
         "id": "data",
@@ -272,7 +341,9 @@
           "<strong>Visita e orçamento:</strong> a morada da obra e as informações técnicas necessárias para elaborar o orçamento e executar os trabalhos.",
           "<strong>Dados técnicos:</strong> em cada visita, o nosso fornecedor de alojamento regista automaticamente registos técnicos (endereço IP, tipo de navegador, página consultada, data e hora) para garantir a segurança e o bom funcionamento do site."
         ],
-        "after": ["Este site não utiliza cookies publicitários, ferramentas de medição de audiência nem redes sociais incorporadas. Apenas a sua escolha de tema (claro ou escuro) é guardada no seu navegador; essa informação fica no seu dispositivo e não nos é enviada."]
+        "after": [
+          "Este site não utiliza cookies publicitários, ferramentas de medição de audiência nem redes sociais incorporadas. Apenas a sua escolha de tema (claro ou escuro) é guardada no seu navegador; essa informação fica no seu dispositivo e não nos é enviada."
+        ]
       },
       {
         "id": "purposes",
@@ -283,23 +354,31 @@
           "Cumprir as nossas obrigações contabilísticas e fiscais — obrigação legal (art. 6.º, n.º 1, al. c)).",
           "Proteger o site contra abusos e falhas — o nosso interesse legítimo (art. 6.º, n.º 1, al. f))."
         ],
-        "after": ["Não utilizamos os seus dados para marketing sem o seu consentimento específico, não os vendemos e não tomamos decisões automatizadas a seu respeito."]
+        "after": [
+          "Não utilizamos os seus dados para marketing sem o seu consentimento específico, não os vendemos e não tomamos decisões automatizadas a seu respeito."
+        ]
       },
       {
         "id": "recipients",
         "title": "Quem tem acesso",
-        "paragraphs": ["Apenas a equipa da {company} que trata o seu pedido tem acesso aos seus dados. Recorremos a alguns prestadores técnicos que atuam apenas segundo as nossas instruções e estão obrigados à confidencialidade:"],
+        "paragraphs": [
+          "Apenas a equipa da {company} que trata o seu pedido tem acesso aos seus dados. Recorremos a alguns prestadores técnicos que atuam apenas segundo as nossas instruções e estão obrigados à confidencialidade:"
+        ],
         "list": [
           "alojamento do site (Google Firebase Hosting);",
           "envio das mensagens do formulário (Formspree);",
           "o nosso serviço de correio eletrónico."
         ],
-        "after": ["Os seus dados também podem ser comunicados às autoridades quando a lei o exigir."]
+        "after": [
+          "Os seus dados também podem ser comunicados às autoridades quando a lei o exigir."
+        ]
       },
       {
         "id": "transfers",
-        "title": "Transferências para fora da Europa",
-        "paragraphs": ["Alguns destes prestadores podem tratar dados nos Estados Unidos. Estas transferências estão abrangidas pelo Quadro de Privacidade de Dados UE–EUA (Data Privacy Framework) ou pelas cláusulas contratuais-tipo da Comissão Europeia."]
+        "title": "Transferências para fora da Suíça e da Europa",
+        "paragraphs": [
+          "Alguns destes prestadores podem tratar dados nos Estados Unidos. Estas transferências estão abrangidas pelo Swiss–US Data Privacy Framework e pelo seu equivalente europeu, ou por cláusulas contratuais-tipo reconhecidas pelo FDPIC e pela Comissão Europeia."
+        ]
       },
       {
         "id": "retention",
@@ -313,22 +392,31 @@
       {
         "id": "rights",
         "title": "Os seus direitos",
-        "paragraphs": ["Pode, a qualquer momento, pedir o acesso aos seus dados, a sua retificação ou eliminação, a limitação do tratamento ou a portabilidade, e opor-se ao tratamento. Quando o tratamento se baseia no seu consentimento, pode retirá-lo a qualquer momento, sem afetar o que foi feito anteriormente.", "Para exercer estes direitos, escreva-nos para {email}. Respondemos no prazo máximo de um mês. Poderemos pedir-lhe que confirme a sua identidade."]
+        "paragraphs": [
+          "Pode, a qualquer momento, pedir o acesso aos seus dados, a sua retificação ou eliminação, a limitação do tratamento ou a portabilidade, e opor-se ao tratamento. Quando o tratamento se baseia no seu consentimento, pode retirá-lo a qualquer momento, sem afetar o que foi feito anteriormente.",
+          "Para exercer estes direitos, escreva-nos para {email}. Respondemos no prazo máximo de um mês. Poderemos pedir-lhe que confirme a sua identidade."
+        ]
       },
       {
         "id": "complaint",
         "title": "Reclamações",
-        "paragraphs": ["Se considerar que os seus direitos não foram respeitados, pode apresentar reclamação à autoridade de proteção de dados do seu país — por exemplo, a CNPD em Portugal, a CNIL em França ou o FDPIC na Suíça. Não hesite em contactar-nos primeiro: faremos tudo para encontrar uma solução."]
+        "paragraphs": [
+          "Se considerar que os seus direitos não foram respeitados, pode dirigir-se ao Comissário Federal Suíço para a Proteção de Dados e a Informação (FDPIC) ou, se residir na União Europeia, à autoridade de proteção de dados do seu país (por exemplo, a CNPD em Portugal). Não hesite em contactar-nos primeiro: faremos tudo para encontrar uma solução."
+        ]
       },
       {
         "id": "security",
         "title": "Segurança",
-        "paragraphs": ["O site é servido exclusivamente por HTTPS e o acesso aos seus dados está limitado às pessoas que precisam dele para tratar o seu pedido."]
+        "paragraphs": [
+          "O site é servido exclusivamente por HTTPS e o acesso aos seus dados está limitado às pessoas que precisam dele para tratar o seu pedido."
+        ]
       },
       {
         "id": "changes",
         "title": "Alterações",
-        "paragraphs": ["Podemos atualizar esta política, por exemplo se mudarmos de prestador. A data da última atualização está indicada no topo desta página."]
+        "paragraphs": [
+          "Podemos atualizar esta política, por exemplo se mudarmos de prestador. A data da última atualização está indicada no topo desta página."
+        ]
       }
     ]
   }

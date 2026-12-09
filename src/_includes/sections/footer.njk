@@ -21,7 +21,7 @@
       <ul class="site-footer__list">
         <li><a class="site-footer__link" href="tel:{{ site.phone.href }}">{{ icon("phone", "site-footer__icon") }}{{ site.phone.display }}</a></li>
         <li><a class="site-footer__link" href="mailto:{{ site.email }}">{{ icon("mail", "site-footer__icon") }}{{ site.email }}</a></li>
-        <li class="site-footer__text">{{ icon("pin", "site-footer__icon") }}<span>{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}</span></li>
+        <li class="site-footer__text">{{ icon("pin", "site-footer__icon") }}<span>{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, {{ site.address.countryName[lang.code] }}</span></li>
         <li class="site-footer__text">{{ icon("clock", "site-footer__icon") }}<span>{{ site.hours[lang.code] }}</span></li>
       </ul>
       {%- set hasSocial = site.social.facebook or site.social.instagram or site.social.linkedin or site.social.whatsapp %}

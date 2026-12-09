@@ -3,25 +3,33 @@
   "name": "Green Comfort",
   "url": "https://www.example.com",
   "phone": {
-    "display": "+00 0 00 00 00 00",
-    "href": "+000000000000",
+    "display": "+41 79 523 26 22",
+    "href": "+41795232622",
     "_comment": "TODO: display = how it is shown; href = digits only with country code, used in tel: links"
   },
   "email": "greencomfort@mail.com",
   "address": {
-    "street": "TODO Street 1",
-    "postalCode": "0000",
-    "city": "TODO City",
-    "region": "",
-    "country": "XX",
-    "_comment": "country = ISO 3166-1 alpha-2 code (FR, CH, BE, PT…)"
+    "street": "Chemin de Chalets 5",
+    "postalCode": "1279",
+    "city": "Chavannes-de-Bogis",
+    "region": "VD",
+    "country": "CH",
+    "countryName": {
+      "fr": "Suisse",
+      "en": "Switzerland",
+      "ru": "Швейцария",
+      "pt": "Suíça"
+    },
+    "_comment": "country = ISO 3166-1 alpha-2 code (FR, CH, BE, PT…) countryName = shown after the city, per language."
   },
   "hours": {
     "fr": "Lun.–ven. 8 h – 18 h",
     "en": "Mon–Fri 8:00–18:00",
     "ru": "Пн–пт 8:00–18:00",
     "pt": "Seg.–sex. 8h00–18h00",
-    "schema": ["Mo-Fr 08:00-18:00"],
+    "schema": [
+      "Mo-Fr 08:00-18:00"
+    ],
     "_comment": "TODO: human-readable hours per language + schema.org openingHours format"
   },
   "areaServed": "TODO City and region",
