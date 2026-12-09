@@ -1,0 +1,6 @@
+#!/bin/sh
+# WP-CLI for the local MAMP install. Download the phar once:
+#   curl -sSL -o tools/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PHP="${WP_PHP:-/Applications/MAMP/bin/php/php8.3.30/bin/php}"
+exec "$PHP" -d memory_limit=512M "$DIR/wp-cli.phar" --path="${WP_PATH:-/Applications/MAMP/htdocs/green-comfort}" "$@"

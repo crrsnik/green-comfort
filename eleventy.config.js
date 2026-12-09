@@ -1,22 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
+import { CSS_FILES } from './scripts/css-files.mjs';
 
-/** CSS source files, in cascade order. Concatenated into one /assets/css/main.css at build time. */
-const CSS_FILES = [
-  'tokens.css',
-  'base.css',
-  'sections/header.css',
-  'sections/hero.css',
-  'sections/services.css',
-  'sections/service-detail.css',
-  'sections/carousel.css',
-  'sections/why-us.css',
-  'sections/process.css',
-  'sections/contact.css',
-  'sections/footer.css',
-  'sections/legal.css',
-];
 
 export default function (eleventyConfig) {
   /* Responsive images: every <img src="assets/img/…"> in templates becomes <picture> with WebP + JPEG

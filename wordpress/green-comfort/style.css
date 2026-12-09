@@ -1,0 +1,11 @@
+/*
+Theme Name: Green Comfort
+Theme URI: https://github.com/crrsnik/green-comfort
+Description: One-page site for Green Comfort (heating, plumbing, ventilation). Content in Secure Custom Fields, languages in Polylang. Styles and scripts are generated from the static site sources: run `npm run wp:build` in the repository.
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Text Domain: green-comfort
+License: Proprietary
+*/
+/* Real styles: assets/css/main.css (generated). */

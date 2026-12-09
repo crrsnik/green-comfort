@@ -21,7 +21,11 @@
       "dot": "Afficher la photo {n}",
       "dots": "Choisir une photo"
     },
-    "serviceCta": "Parler de votre projet"
+    "serviceCta": "Parler de votre projet",
+    "updated": "Dernière mise à jour :",
+    "back": "Retour à l’accueil",
+    "notFoundTitle": "Cette page n’existe pas",
+    "notFoundText": "Le lien est peut-être erroné ou la page a été déplacée. Revenez à l’accueil pour trouver ce que vous cherchez."
   },
   "hero": {
     "eyebrow": "Chauffage · Eau · Air pur",

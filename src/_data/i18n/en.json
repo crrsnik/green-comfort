@@ -21,7 +21,11 @@
       "dot": "Show photo {n}",
       "dots": "Choose a photo"
     },
-    "serviceCta": "Discuss your project"
+    "serviceCta": "Discuss your project",
+    "updated": "Last updated:",
+    "back": "Back to the home page",
+    "notFoundTitle": "This page doesn’t exist",
+    "notFoundText": "The link may be wrong or the page may have moved. Go back to the home page to find what you need."
   },
   "hero": {
     "eyebrow": "Heating · Water · Fresh air",

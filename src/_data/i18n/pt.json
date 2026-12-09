@@ -21,7 +21,11 @@
       "dot": "Mostrar a fotografia {n}",
       "dots": "Escolher uma fotografia"
     },
-    "serviceCta": "Falar sobre o seu projeto"
+    "serviceCta": "Falar sobre o seu projeto",
+    "updated": "Última atualização:",
+    "back": "Voltar à página inicial",
+    "notFoundTitle": "Esta página não existe",
+    "notFoundText": "A ligação pode estar errada ou a página pode ter mudado de lugar. Volte à página inicial para encontrar o que procura."
   },
   "hero": {
     "eyebrow": "Aquecimento · Água · Ar puro",

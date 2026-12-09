@@ -2,13 +2,16 @@
   "name": "green-comfort-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Green Comfort — one-page site (FR/EN/RU), Eleventy + Nunjucks, WordPress-ready structure",
+  "description": "Green Comfort — one-page site (FR/EN/RU/PT): Eleventy static build + WordPress theme",
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
     "clean": "rm -rf _site",
-    "brand": "node scripts/build-brand.mjs"
+    "brand": "node scripts/build-brand.mjs",
+    "wp:build": "node scripts/build-wp.mjs",
+    "wp:import": "tools/wp eval-file scripts/wp-import.php \"$PWD\"",
+    "wp:zip": "npm run wp:build && cd wordpress && rm -f ../green-comfort-theme.zip && zip -rq ../green-comfort-theme.zip green-comfort -x '*.DS_Store' && echo green-comfort-theme.zip"
   },
   "engines": {
     "node": ">=18"
