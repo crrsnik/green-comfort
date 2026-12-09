@@ -1,0 +1,65 @@
+---
+# Privacy policy, one page per language: /privacy/, /en/privacy/, /ru/privacy/, /pt/privacy/.
+# Text lives in src/_data/privacy.json. WordPress: a regular page per language (Polylang).
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}privacy/index.html"
+layout: layouts/base.njk
+pageKey: privacy
+pageSlug: privacy/
+---
+{%- set t = i18n[lang.code] -%}
+{%- set p = privacy[lang.code] -%}
+{%- set navBase = lang.path -%}
+{%- set vars = {
+  company: site.name,
+  address: site.address.street + ", " + site.address.postalCode + " " + site.address.city,
+  email: '<a href="mailto:' + site.email + '">' + site.email + '</a>',
+  phone: '<a href="tel:' + site.phone.href + '">' + site.phone.display + '</a>'
+} -%}
+{% include "sections/header.njk" %}
+<main id="main" tabindex="-1" class="legal">
+  <div class="container legal__inner">
+    <header class="legal__head">
+      <p class="eyebrow">{{ p.eyebrow }}</p>
+      <h1 class="legal__title">{{ p.title }}</h1>
+      <p class="legal__updated">{{ p.updatedLabel | typo(lang.code) }} <time datetime="2026-12-09">{{ p.updated }}</time></p>
+      <p class="legal__intro">{{ p.intro | typo(lang.code) }}</p>
+    </header>
+
+    <nav class="legal__toc" aria-labelledby="legal-toc-title">
+      <h2 class="visually-hidden" id="legal-toc-title">{{ p.title }}</h2>
+      <ol class="legal__toc-list">
+        {%- for s in p.sections %}
+        <li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+
+    <div class="legal__body">
+      {%- for s in p.sections %}
+      <section class="legal__section" id="{{ s.id }}" aria-labelledby="{{ s.id }}-title">
+        <h2 class="legal__h2" id="{{ s.id }}-title"><span class="legal__num" aria-hidden="true">{{ loop.index | pad2 }}</span>{{ s.title }}</h2>
+        {%- for para in s.paragraphs %}
+        <p>{{ para | typo(lang.code) | fmt(vars) | safe }}</p>
+        {%- endfor %}
+        {%- if s.list %}
+        <ul class="legal__list">
+          {%- for item in s.list %}
+          <li>{{ item | typo(lang.code) | fmt(vars) | safe }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- for para in s.after %}
+        <p>{{ para | typo(lang.code) | fmt(vars) | safe }}</p>
+        {%- endfor %}
+      </section>
+      {%- endfor %}
+    </div>
+
+    <p class="legal__back"><a class="btn btn--primary" href="{{ lang.path }}">{{ p.back }}</a></p>
+  </div>
+</main>
+{% include "sections/footer.njk" %}

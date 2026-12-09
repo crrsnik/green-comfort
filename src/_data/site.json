@@ -20,6 +20,7 @@
     "fr": "Lun.–ven. 8 h – 18 h",
     "en": "Mon–Fri 8:00–18:00",
     "ru": "Пн–пт 8:00–18:00",
+    "pt": "Seg.–sex. 8h00–18h00",
     "schema": ["Mo-Fr 08:00-18:00"],
     "_comment": "TODO: human-readable hours per language + schema.org openingHours format"
   },
@@ -34,11 +35,5 @@
   "form": {
     "endpoint": "https://formspree.io/f/YOUR_FORM_ID",
     "_comment": "TODO: create a form at formspree.io and paste its endpoint. Any service accepting a POST with Accept: application/json works."
-  },
-  "privacyUrl": {
-    "fr": "#",
-    "en": "#",
-    "ru": "#",
-    "_comment": "TODO: link to the privacy policy page per language"
   }
 }

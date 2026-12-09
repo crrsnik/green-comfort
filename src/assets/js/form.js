@@ -3,6 +3,8 @@
  * (site.json → form.endpoint, e.g. Formspree). Without JS the form posts normally.
  *
  * Error messages come from data-msg-* attributes rendered per language.
+ * Preferred contact method (radio [data-method]): the chosen channel (phone / email) is required,
+ * the other one optional.
  * Honeypot: if the hidden `_gotcha` field is filled, we pretend success and send nothing.
  */
 const form = document.querySelector('[data-contact-form]');
@@ -13,7 +15,7 @@ if (form) {
   const submit = form.querySelector('[data-form-submit]');
   const submitLabel = form.querySelector('[data-submit-label]');
   const defaultLabel = submitLabel?.textContent;
-  const fields = [...form.querySelectorAll('input:not([type="hidden"]):not([name="_gotcha"]), select, textarea')];
+  const fields = [...form.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([name="_gotcha"]), select, textarea')];
   let submitted = false;
 
   const errorEl = (field) => document.getElementById(field.getAttribute('aria-describedby') || '');
@@ -55,6 +57,22 @@ if (form) {
     }
     return !msg;
   }
+
+  /* Preferred contact method → which of phone / email is required */
+  const channels = ['phone', 'email'];
+  function applyMethod() {
+    const method = form.querySelector('[data-method]:checked')?.dataset.method || 'phone';
+    channels.forEach((name) => {
+      const input = form.elements[name];
+      const marker = form.querySelector(`[data-optional-for="${name}"]`);
+      if (!input) return;
+      input.required = name === method;
+      if (marker) marker.hidden = input.required;
+      if (submitted) validate(input);
+    });
+  }
+  form.querySelectorAll('[data-method]').forEach((r) => r.addEventListener('change', applyMethod));
+  applyMethod();
 
   // Validate on blur only after the first submit attempt (no nagging while typing)
   fields.forEach((field) => {
@@ -111,6 +129,7 @@ if (form) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       form.reset();
+      applyMethod();
       showSuccess();
     } catch (err) {
       console.error('[form]', err);

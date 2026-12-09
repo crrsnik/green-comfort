@@ -11,7 +11,7 @@
       <h2 class="site-footer__heading" id="footer-services">{{ t.footer.servicesTitle }}</h2>
       <ul class="site-footer__list">
         {%- for service in services %}
-        <li><a class="site-footer__link" href="#{{ service.slug }}">{{ service.title[lang.code] }}</a></li>
+        <li><a class="site-footer__link" href="{{ navBase }}#{{ service.slug }}">{{ service.title[lang.code] }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
@@ -42,7 +42,7 @@
   <div class="site-footer__bar">
     <div class="container site-footer__bottom">
       <p>© {% year %} {{ site.name }}. {{ t.footer.rights }}</p>
-      <a class="site-footer__link" href="{{ site.privacyUrl[lang.code] }}">{{ t.footer.privacy }}</a>
+      <a class="site-footer__link" href="{{ lang.path }}privacy/"{% if pageKey == "privacy" %} aria-current="page"{% endif %}>{{ t.footer.privacy }}</a>
     </div>
   </div>
 </footer>

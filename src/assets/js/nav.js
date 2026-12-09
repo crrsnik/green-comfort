@@ -52,7 +52,8 @@ if (header) {
 }
 
 /* ---------- Active section in nav ---------- */
-const links = [...document.querySelectorAll('[data-nav-link]')];
+// Only same-page anchors (inner pages link to /lang/#section instead)
+const links = [...document.querySelectorAll('[data-nav-link]')].filter((a) => a.getAttribute('href').startsWith('#'));
 const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 // Service detail sections count as "Services"
 const servicesLink = links.find((a) => a.getAttribute('href') === '#services');

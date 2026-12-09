@@ -180,6 +180,47 @@
 .field__check-label { font-size: var(--fs-sm); color: var(--color-text-muted); cursor: pointer; }
 .field__check-label a { color: var(--color-text); }
 
+/* Choice group (radio buttons as cards), e.g. preferred contact method */
+.field--choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+.field--choice .field__label { padding: 0; margin-bottom: var(--space-2); }
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-3); }
+.choice__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-weight: 550;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+.choice__option:hover { border-color: var(--color-text-muted); }
+.choice__option:has(.choice__input:checked) {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg));
+}
+.choice__option:has(.choice__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.choice__input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+.choice__input:focus-visible { outline: none; }
+.choice__icon { width: 1.25rem; height: 1.25rem; color: var(--color-text-muted); }
+.choice__option:has(.choice__input:checked) .choice__icon { color: var(--color-brand-text); }
+@media (max-width: 29.99rem) { .choice__icon { display: none; } }
+.field__hint { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
+
 /* Honeypot: off-screen, not display:none (some bots skip hidden fields) */
 .contact-form__hp {
   position: absolute;

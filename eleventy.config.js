@@ -15,6 +15,7 @@ const CSS_FILES = [
   'sections/process.css',
   'sections/contact.css',
   'sections/footer.css',
+  'sections/legal.css',
 ];
 
 export default function (eleventyConfig) {

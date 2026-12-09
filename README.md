@@ -146,7 +146,8 @@ Suggested stack:
 
 | Eleventy data | WordPress |
 |---|---|
-| `site.json` | **ACF Options page** "Company" with fields: `phone_display`, `phone_href`, `email`, `address_street`, `address_postal_code`, `address_city`, `address_country`, `opening_hours` (text, translatable), `opening_hours_schema`, `area_served`, `social_*` (URL), `form_endpoint`. Use `privacy_url` → `get_privacy_policy_url()` |
+| `privacy.json` | Privacy policy text per language, rendered by `src/privacy.njk` at `/privacy/`, `/en/privacy/`, `/ru/privacy/`, `/pt/privacy/`. In WordPress: a regular page per language. |
+| `site.json` | **ACF Options page** "Company" with fields: `phone_display`, `phone_href`, `email`, `address_street`, `address_postal_code`, `address_city`, `address_country`, `opening_hours` (text, translatable), `opening_hours_schema`, `area_served`, `social_*` (URL), `form_endpoint`. Privacy link → `get_privacy_policy_url()` |
 | `languages.json` | Polylang languages settings |
 | `i18n/*.json` → `ui.*` (skip link, menu labels, theme toggle, carousel labels, form labels and errors) | **Polylang strings**: `pll_register_string('gc', 'Skip to content', 'Green Comfort')`, output with `pll__()`. Group: "Green Comfort UI" |
 | `i18n/*.json` → `meta.*` | Front page SEO title and description (Yoast / Rank Math), translated per language |

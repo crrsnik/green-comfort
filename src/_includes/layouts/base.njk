@@ -1,19 +1,29 @@
 {#- Base document. WordPress: header.php (everything up to <body>) + footer.php (scripts, </body>). -#}
 {%- set t = i18n[lang.code] -%}
 {%- set siteUrl = site.url | replace(r/\/$/, "") -%}
-{%- set canonical = siteUrl + lang.path -%}
+{%- set slug = pageSlug or "" -%}
+{%- set canonical = siteUrl + lang.path + slug -%}
+{#- Inner pages (pageKey in front matter) take their title/description from their own data file. -#}
+{%- if pageKey -%}
+  {%- set pd = privacy[lang.code] if pageKey == "privacy" -%}
+  {%- set docTitle = pd.title + " — " + site.name -%}
+  {%- set docDesc = pd.description -%}
+{%- else -%}
+  {%- set docTitle = t.meta.title -%}
+  {%- set docDesc = t.meta.description -%}
+{%- endif -%}
 <!doctype html>
 <html lang="{{ lang.code }}" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ t.meta.title | typo(lang.code) }}</title>
-  <meta name="description" content="{{ t.meta.description | typo(lang.code) }}">
+  <title>{{ docTitle | typo(lang.code) }}</title>
+  <meta name="description" content="{{ docDesc | typo(lang.code) }}">
   <link rel="canonical" href="{{ canonical }}">
   {%- for l in languages %}
-  <link rel="alternate" hreflang="{{ l.code }}" href="{{ siteUrl + l.path }}">
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ siteUrl + l.path + slug }}">
   {%- endfor %}
-  <link rel="alternate" hreflang="x-default" href="{{ siteUrl }}/">
+  <link rel="alternate" hreflang="x-default" href="{{ siteUrl }}/{{ slug }}">
 
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
@@ -33,8 +43,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ t.meta.title | typo(lang.code) }}">
-  <meta property="og:description" content="{{ t.meta.description | typo(lang.code) }}">
+  <meta property="og:title" content="{{ docTitle | typo(lang.code) }}">
+  <meta property="og:description" content="{{ docDesc | typo(lang.code) }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="{{ siteUrl }}/assets/brand/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -46,14 +56,18 @@
   {%- endif %}{% endfor %}
   <meta name="twitter:card" content="summary_large_image">
 
+  {%- if not pageKey %}
   <script type="application/ld+json">{{ site | jsonLd(t, lang, services) | safe }}</script>
+  {%- endif %}
 
   <script type="module" src="/assets/js/theme.js?v={{ buildId }}"></script>
   <script type="module" src="/assets/js/nav.js?v={{ buildId }}"></script>
   <script type="module" src="/assets/js/i18n-switcher.js?v={{ buildId }}"></script>
   <script type="module" src="/assets/js/lang-menu.js?v={{ buildId }}"></script>
+  {%- if not pageKey %}
   <script type="module" src="/assets/js/carousel.js?v={{ buildId }}"></script>
   <script type="module" src="/assets/js/form.js?v={{ buildId }}"></script>
+  {%- endif %}
 </head>
 <body class="page">
   {% include "partials/icons.njk" %}

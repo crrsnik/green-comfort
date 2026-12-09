@@ -1,0 +1,58 @@
+/* Legal pages (privacy policy). Readable single column with a numbered table of contents. */
+
+.legal { padding-block: clamp(var(--space-7), 6vw, var(--space-8)) var(--space-section); }
+.legal__inner { max-width: calc(46rem + 2 * var(--gutter)); }
+
+.legal__head { display: grid; gap: var(--space-4); justify-items: start; margin-bottom: var(--space-6); }
+.legal__title { font-size: var(--fs-2xl); line-height: var(--lh-tight); letter-spacing: -0.035em; }
+.legal__updated { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.legal__intro { font-size: var(--fs-md); color: var(--color-text-muted); }
+
+.legal__toc {
+  margin-bottom: var(--space-7);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.legal .legal__toc-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.5rem;
+  list-style: decimal-leading-zero;
+  font-size: var(--fs-sm);
+}
+.legal__toc-list li::marker { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.legal__toc-list a { text-decoration: none; }
+.legal__toc-list a:hover { text-decoration: underline; }
+
+.legal__body { display: grid; gap: var(--space-7); }
+.legal__section { display: grid; gap: var(--space-4); }
+.legal__h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--fs-lg);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.legal__num {
+  flex: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-brand-text);
+  font-variant-numeric: tabular-nums;
+}
+.legal__section p,
+.legal__list { color: var(--color-text-muted); }
+.legal__section strong { color: var(--color-text); font-weight: 600; }
+.legal__section a { color: var(--color-text); overflow-wrap: anywhere; }
+.legal__section a[href^="tel:"] { white-space: nowrap; }
+.legal .legal__list { display: grid; gap: var(--space-3); padding-left: 1.25rem; list-style: disc; }
+.legal__list li::marker { color: var(--color-accent); }
+
+.legal__back { margin-top: var(--space-7); }
+
+@media (min-width: 40rem) {
+  .legal__toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+}

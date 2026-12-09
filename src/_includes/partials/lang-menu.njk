@@ -13,7 +13,7 @@
     <ul class="lang-menu__list">
       {%- for l in languages %}
       <li>
-        <a class="lang-menu__link" href="{{ l.path }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang-link{% if l.code == lang.code %} aria-current="page"{% endif %}>
+        <a class="lang-menu__link" href="{{ l.path }}{{ pageSlug }}" hreflang="{{ l.code }}" lang="{{ l.code }}" data-lang-link{% if l.code == lang.code %} aria-current="page"{% endif %}>
           <span class="lang-menu__name">{{ l.name }}</span>
           <span class="lang-menu__code" aria-hidden="true">{{ l.label }}</span>
         </a>
