@@ -166,13 +166,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--space-2)); }
 /* ---------- Logo (inline SVG from _includes/brand) ---------- */
 .gc-logo { height: auto; width: 100%; }
 .gc-logo__ink { fill: var(--logo-ink); }
-.gc-logo__ink--stroke { stroke: var(--logo-ink); }
-.gc-logo__cross { stroke: var(--logo-ink); fill: none; }
-.gc-logo__accent { fill: var(--logo-accent); }
-.gc-logo__steam { stroke: var(--logo-steam); }
+.gc-logo__ink-stroke { stroke: var(--logo-ink); }
+.gc-logo__warm { fill: var(--logo-warm); }
+.gc-logo__warm-stroke { stroke: var(--logo-warm); }
+.gc-logo__cool { fill: var(--logo-cool); }
+.gc-logo__cool-stroke { stroke: var(--logo-cool); }
 .gc-logo__green { fill: var(--logo-green); }
 .gc-logo__word { fill: var(--logo-ink); }
-.gc-logo__tagline { fill: var(--logo-muted); }
 
 /* ---------- Buttons ---------- */
 .btn {

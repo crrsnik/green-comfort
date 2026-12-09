@@ -14,7 +14,7 @@
 }
 
 .site-footer__brand { display: grid; gap: var(--space-4); align-content: start; max-width: 20rem; }
-.site-footer__logo { display: block; width: 10rem; border-radius: var(--radius-sm); }
+.site-footer__logo { display: block; width: 13rem; border-radius: var(--radius-sm); }
 .site-footer__tagline { color: var(--color-text-muted); }
 
 .site-footer__heading {

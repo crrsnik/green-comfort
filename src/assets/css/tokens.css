@@ -51,11 +51,10 @@
   --color-success-bg: #e6f2ea;
 
   /* Logo (inline SVG classes) */
-  --logo-ink: #1f4a3a;
-  --logo-green: #3e8a5f;
-  --logo-muted: #5b6f64;
-  --logo-accent: #e8763a;
-  --logo-steam: #5aa9d6;
+  --logo-ink: #1f4a39;
+  --logo-green: #3d8a5e;
+  --logo-warm: #e8763a;
+  --logo-cool: #5ba9d7;
 
   --shadow-sm: 0 1px 2px rgb(23 36 30 / 0.06);
   --shadow-md: 0 1px 2px rgb(23 36 30 / 0.05), 0 8px 24px -8px rgb(23 36 30 / 0.14);
@@ -131,8 +130,7 @@
   --color-success: #8fd3a6;
   --color-success-bg: #18352a;
   --logo-ink: #f3efe6;
-  --logo-green: #8fd3a6;
-  --logo-muted: #c9d6cf;
+  --logo-green: #90d3a7;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
@@ -168,8 +166,7 @@
     --color-success: #8fd3a6;
     --color-success-bg: #18352a;
     --logo-ink: #f3efe6;
-    --logo-green: #8fd3a6;
-    --logo-muted: #c9d6cf;
+    --logo-green: #90d3a7;
     --header-bg: rgb(15 26 22 / 0.86);
     color-scheme: dark;
   }
