@@ -15,6 +15,6 @@ defined( 'ABSPATH' ) || exit;
 define( 'GC_DIR', get_template_directory() );
 define( 'GC_URI', get_template_directory_uri() );
 
-foreach ( [ 'helpers', 'strings', 'setup', 'post-types', 'fields', 'assets', 'contact', 'seo' ] as $gc_file ) {
+foreach ( [ 'helpers', 'strings', 'setup', 'post-types', 'fields', 'assets', 'contact', 'seo', 'security' ] as $gc_file ) {
 	require_once GC_DIR . "/inc/{$gc_file}.php";
 }

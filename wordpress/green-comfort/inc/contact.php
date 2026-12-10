@@ -44,7 +44,8 @@ function gc_contact_route( WP_REST_Request $req ) {
 }
 
 function gc_contact_handle( WP_REST_Request $req ): WP_REST_Response {
-	$p   = static fn( $k, $max = 200 ) => mb_substr( trim( sanitize_textarea_field( (string) $req->get_param( $k ) ) ), 0, $max );
+	// Single-line fields lose line breaks (they end up in mail headers: subject, Reply-To); only the message keeps them.
+	$p   = static fn( $k, $max = 200 ) => mb_substr( trim( sanitize_text_field( (string) $req->get_param( $k ) ) ), 0, $max );
 	$ok  = new WP_REST_Response( [ 'ok' => true ], 200 );
 	$bad = static fn( $field ) => new WP_REST_Response( [ 'ok' => false, 'field' => $field ], 422 );
 
@@ -66,7 +67,7 @@ function gc_contact_handle( WP_REST_Request $req ): WP_REST_Response {
 		'email'   => sanitize_email( $p( 'email', 160 ) ),
 		'method'  => $p( 'contact_method', 60 ),
 		'service' => $p( 'service', 160 ),
-		'message' => $p( 'message', 3000 ),
+		'message' => mb_substr( trim( sanitize_textarea_field( (string) $req->get_param( 'message' ) ) ), 0, 3000 ),
 		'consent' => $p( 'consent', 10 ),
 		'lang'    => sanitize_key( $p( '_language', 5 ) ),
 	];
@@ -125,7 +126,8 @@ function gc_contact_handle( WP_REST_Request $req ): WP_REST_Response {
 		$lines[] = '';
 		$lines[] = admin_url( 'post.php?post=' . $post_id . '&action=edit' );
 	}
-	$headers = $data['email'] ? [ 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>' ] : [];
+	$reply_name = trim( str_replace( [ '"', '<', '>', ',', ';' ], '', $data['name'] ) );
+	$headers    = $data['email'] ? [ sprintf( 'Reply-To: "%s" <%s>', $reply_name, $data['email'] ) ] : [];
 	$sent    = wp_mail(
 		$company['recipient'],
 		sprintf( '%s — %s (%s)', get_bloginfo( 'name' ), $data['name'], strtoupper( $data['lang'] ) ),
