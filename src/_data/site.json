@@ -1,7 +1,7 @@
 {
   "_comment": "Company data. Everything marked TODO is a placeholder — replace before going live. Used by header, contact, footer and JSON-LD. In WordPress this becomes an ACF Options page.",
   "name": "Green Comfort",
-  "url": "https://www.example.com",
+  "url": "https://greencomfort.ch",
   "phone": {
     "display": "+41 79 523 26 22",
     "href": "+41795232622",
