@@ -41,7 +41,7 @@
     "_comment": "Full URLs. Empty values are not rendered. WhatsApp: https://wa.me/<digits>"
   },
   "form": {
-    "endpoint": "https://formspree.io/f/YOUR_FORM_ID",
-    "_comment": "TODO: create a form at formspree.io and paste its endpoint. Any service accepting a POST with Accept: application/json works."
+    "endpoint": "https://formspree.io/f/xkjbjwwp",
+    "_comment": "Formspree form (submissions emailed to the account owner). Any service accepting a POST with Accept: application/json works."
   }
 }
