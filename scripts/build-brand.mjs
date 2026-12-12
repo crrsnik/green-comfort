@@ -172,7 +172,7 @@ await appIconPng(512, 'icon-maskable-512.png', 0.84);
 
 // OG image 1200×630: logo on the page background + hero photo
 {
-  const photo = await sharp(path.join(SRC_ASSETS, 'photo_2026-11-18 17.08.07.jpeg')).rotate()
+  const photo = await sharp(path.join(SRC_ASSETS, 'photo/hero.png')).rotate()
     .resize(480, 630, { fit: 'cover', position: 'attention' }).toBuffer();
   const logo = await sharp(Buffer.from(logoLightStatic), { density: 300 }).resize({ width: 600 }).png().toBuffer();
   const bar = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="630">
