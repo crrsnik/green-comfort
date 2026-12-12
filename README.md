@@ -40,9 +40,8 @@ For best performance, turn on **gzip/brotli** and **long cache headers** for `/a
   - `src/assets/brand/logo.svg` and `logo-on-dark.svg`: static versions for use elsewhere
 - creates the favicon set from `<name>-light-icon.svg` and the app icons from `<name>-light-app-icon.svg` (`favicon.svg` with a dark-mode variant, plus PNGs at 32, 180, 192 and 512 px) and `og-image.jpg` (1200×630)
 - copies the **Onest** variable font (Latin + Cyrillic, OFL licence) into `src/assets/fonts/`
-- copies the portfolio photos into `src/assets/img/` with readable names (`heating-01.jpg` …). The photos are auto-rotated and their metadata is stripped.
 
-**To change carousel photos:** add or replace files in `src/assets/img/`, then list them in `src/_data/services.json`. You can also add them to the mapping in `build-brand.mjs`.
+**To change carousel photos:** add or replace files in `src/assets/img/` (JPEG, up to 1600 px on the long side), then list them in `src/_data/services.json`. The brand script does not touch photos.
 
 ---
 

@@ -11,8 +11,6 @@
  *  2. Favicons from <name>-light-icon.svg (SVG with a dark-mode media query, 32px PNG),
  *     app icons from <name>-light-app-icon.svg, and an OG image.
  *  3. Copies the Onest variable font (latin + cyrillic) into src/assets/fonts.
- *  4. Copies portfolio photos from /assets into src/assets/img with readable names
- *     (auto-rotated, metadata stripped, max 2000px).
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -35,7 +33,7 @@ const out = (...p) => path.join(root, 'src', ...p);
 const nm = (...p) => path.join(root, 'node_modules', ...p);
 
 await Promise.all(
-  ['_includes/brand', 'assets/brand', 'assets/fonts', 'assets/img'].map((d) => fs.mkdir(out(d), { recursive: true }))
+  ['_includes/brand', 'assets/brand', 'assets/fonts'].map((d) => fs.mkdir(out(d), { recursive: true }))
 );
 
 /* ---------- 1. Logo ---------- */
@@ -191,51 +189,4 @@ for (const subset of ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext']) {
   await fs.copyFile(nm('@fontsource-variable/onest/files', f), out('assets/fonts', f));
 }
 
-/* ---------- 4. Photos ---------- */
-const W = (s) => `WhatsApp Image 2026-11-11 at ${s}.jpeg`;
-const P = (s) => `photo_2026-11-18 ${s}.jpeg`;
-const photos = {
-  'hero.jpg': P('17.08.07'),
-  // Heating & heat pumps (+ boilers, UPS, solar)
-  'heating-01.jpg': W('22.55.17 (7)'),
-  'heating-02.jpg': W('22.55.19'),
-  'heating-03.jpg': W('22.55.18 (16)'),
-  'heating-04.jpg': W('22.55.18 (17)'),
-  'heating-05.jpg': W('22.55.17 (1)'),
-  'heating-06.jpg': W('22.55.16 (4)'),
-  'heating-07.jpg': W('22.55.18 (11)'),
-  'heating-08.jpg': W('22.55.18 (12)'),
-  'heating-09.jpg': P('17.08.04'),
-  'heating-10.jpg': P('17.08.03'),
-  'heating-11.jpg': W('22.55.16 (6)'),
-  'heating-12.jpg': W('22.55.19 (10)'),
-  'heating-13.jpg': W('22.55.17 (6)'),
-  // Plumbing & repairs
-  'plumbing-01.jpg': W('22.55.19 (3)'),
-  'plumbing-02.jpg': P('17.08.02'),
-  'plumbing-03.jpg': P('17.08.01'),
-  'plumbing-04.jpg': P('17.08.00'),
-  'plumbing-05.jpg': W('22.55.18 (8)'),
-  'plumbing-06.jpg': P('17.07.59'),
-  'plumbing-07.jpg': W('22.55.18 (14)'),
-  'plumbing-08.jpg': W('22.55.18 (13)'),
-  // Ventilation & air conditioning
-  'ventilation-01.jpg': W('22.55.19 (7)'),
-  'ventilation-02.jpg': W('22.55.18 (15)'),
-  'ventilation-03.jpg': W('22.55.19 (2)'),
-  'ventilation-04.jpg': W('22.55.18 (1)'),
-  'ventilation-05.jpg': W('22.55.18 (2)'),
-  'ventilation-06.jpg': W('22.55.18 (3)'),
-  'ventilation-07.jpg': W('22.55.16 (3)'),
-  'ventilation-08.jpg': P('17.08.06'),
-  'ventilation-09.jpg': W('22.55.17 (11)'),
-  'ventilation-10.jpg': W('22.55.17 (5)'),
-};
-for (const [dest, src] of Object.entries(photos)) {
-  await sharp(path.join(SRC_ASSETS, src)).rotate()
-    .resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toFile(out('assets/img', dest));
-}
-
-console.log('Brand assets ready.', { logo: `${LOGO.dir}/${LOGO.name}`, dark: DARK, fullVb, compact: compact.vb, compactTagline: compactTagline.vb, photos: Object.keys(photos).length });
+console.log('Brand assets ready.', { logo: `${LOGO.dir}/${LOGO.name}`, dark: DARK, fullVb, compact: compact.vb, compactTagline: compactTagline.vb });
