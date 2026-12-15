@@ -99,6 +99,7 @@
 .client-bubble:nth-child(2) {
   --size: clamp(6.25rem, 19vw, 8.25rem);
   margin-top: var(--space-7);
+  margin-left: var(--space-3); /* extra room so the breathing halos of 1 and 2 don't touch */
   animation-duration: 8.5s;
   animation-delay: -4s;
 }
