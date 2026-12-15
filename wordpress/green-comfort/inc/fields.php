@@ -107,6 +107,7 @@ add_action(
 								gc_f( "{$g}_clients", 'logo', 'Logo', 'image', [ 'return_format' => 'id', 'preview_size' => 'thumbnail', 'required' => 1 ] ),
 								gc_f( "{$g}_clients", 'name', 'Name', 'text', [ 'required' => 1 ] ),
 								gc_f( "{$g}_clients", 'url', 'Website (optional)', 'url' ),
+								gc_f( "{$g}_clients", 'bg', 'Bubble colour (optional)', 'color_picker', [ 'instructions' => 'Empty = white. For light logos.' ] ),
 							],
 						]
 					),

@@ -313,7 +313,7 @@ $client_rows = [];
 foreach ( $clients as $cl ) {
 	$id = $upload( "$root/src/assets/img/{$cl['logo']}", $cl['name'], 'fr' );
 	if ( $id ) {
-		$client_rows[] = [ 'logo' => $id, 'name' => $cl['name'], 'url' => $cl['url'] ];
+		$client_rows[] = [ 'logo' => $id, 'name' => $cl['name'], 'url' => $cl['url'], 'bg' => $cl['bg'] ?? '' ];
 	}
 }
 update_field( $c( 'clients' ), $client_rows, 'option' );

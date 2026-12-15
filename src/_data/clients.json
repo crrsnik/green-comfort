@@ -1,4 +1,5 @@
 [
   { "name": "Jacob & Co.", "logo": "clients/jacob-co.png", "url": "" },
-  { "name": "ALDE", "logo": "clients/alde.png", "url": "" }
+  { "name": "ALDE", "logo": "clients/alde.png", "url": "" },
+  { "name": "M·I Development SA", "logo": "clients/mi-development.png", "url": "", "bg": "#879aa3" }
 ]

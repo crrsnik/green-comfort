@@ -38,7 +38,7 @@ $gc_dots = [
 			</div>
 			<ul class="clients__list" aria-label="<?php echo esc_attr( gc_field( 'clients_eyebrow' ) ); ?>">
 				<?php foreach ( $gc_clients as $c ) : ?>
-				<li class="client-bubble">
+				<li class="client-bubble"<?php echo ! empty( $c['bg'] ) && preg_match( '/^#[0-9a-f]{3,8}$/i', $c['bg'] ) ? ' style="--bubble-bg: ' . esc_attr( $c['bg'] ) . '"' : ''; ?>>
 					<?php
 					$gc_logo = gc_picture( (int) $c['logo'], 'medium', [ 'class' => 'client-bubble__logo', 'alt' => $c['name'], 'sizes' => '10rem', 'loading' => 'lazy' ] );
 					echo $c['url'] ? '<a class="client-bubble__link" href="' . esc_url( $c['url'] ) . '" rel="noopener" target="_blank">' . $gc_logo . '</a>' : $gc_logo; // phpcs:ignore

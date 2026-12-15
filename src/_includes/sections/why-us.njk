@@ -17,7 +17,7 @@
     </ul>
 
     {#- Clients: logos in floating "bubbles", small air bubbles rising behind (decorative, CSS only).
-        Data: src/_data/clients.json. WordPress: ACF repeater (logo, name, url). -#}
+        Data: src/_data/clients.json (bg = bubble colour, optional). WordPress: ACF repeater (logo, name, url, bg). -#}
     {%- if clients | length %}
     <div class="clients">
       <div class="clients__air" aria-hidden="true">
@@ -36,7 +36,7 @@
       </div>
       <ul class="clients__list" aria-label="{{ t.why.clients.eyebrow }}">
         {%- for c in clients %}
-        <li class="client-bubble">
+        <li class="client-bubble"{% if c.bg %} style="--bubble-bg: {{ c.bg }}"{% endif %}>
           {%- if c.url %}<a class="client-bubble__link" href="{{ c.url }}" rel="noopener" target="_blank">{% endif -%}
           <img class="client-bubble__logo" src="/assets/img/{{ c.logo }}" alt="{{ c.name }}" width="512" height="512"
             sizes="10rem" eleventy:widths="200,400" eleventy:formats="avif,webp,png">
