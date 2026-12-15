@@ -15,6 +15,12 @@ add_action(
 	'wp_head',
 	static function () {
 		echo "<script>(function(d){d.className=d.className.replace(/\\bno-js\\b/,'js');var t;try{t=localStorage.getItem('gc-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})(document.documentElement);</script>\n";
+		/* Google Tag Manager + Consent Mode v2 (same as src/_includes/layouts/base.njk): analytics denied until accepted. */
+		$gtm = gc_company()['gtm'];
+		if ( $gtm ) {
+			echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c;try{c=localStorage.getItem('gc-consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:c==='granted'?'granted':'denied'});gtag('js',new Date());})();</script>\n";
+			printf( '<script async src="%s"></script>' . "\n", esc_url( 'https://www.googletagmanager.com/gtm.js?id=' . $gtm ) );
+		}
 		echo '<meta name="color-scheme" content="light dark">' . "\n";
 		echo '<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">' . "\n";
 		echo '<meta name="theme-color" content="#0F1A16" media="(prefers-color-scheme: dark)">' . "\n";
@@ -49,6 +55,9 @@ add_action(
 		wp_enqueue_style( 'gc-main', GC_URI . '/assets/css/main.css', [], gc_asset_ver( 'css/main.css' ) );
 
 		$modules = [ 'theme', 'nav', 'i18n-switcher', 'lang-menu' ];
+		if ( gc_company()['gtm'] ) {
+			$modules[] = 'consent';
+		}
 		if ( is_page_template( 'page-home.php' ) ) {
 			array_push( $modules, 'carousel', 'form' );
 		}

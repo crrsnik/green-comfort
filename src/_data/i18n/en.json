@@ -4,6 +4,7 @@
     "description": "Installation, repair and maintenance of heat pumps, boilers, plumbing, ventilation and air conditioning for homes and businesses. Free visit and quote, fixed prices, guaranteed work."
   },
   "ui": {
+    "consent": { "label": "Cookies", "text": "With your consent, we use analytics cookies (Google) to understand how the site is used.", "more": "Learn more", "accept": "Accept", "refuse": "Decline" },
     "skip": "Skip to content",
     "home": "Green Comfort — home",
     "nav": { "label": "Main navigation", "services": "Services", "why": "Why us", "contact": "Contact" },
@@ -111,6 +112,7 @@
     "languageTitle": "Language",
     "rights": "All rights reserved.",
     "privacy": "Privacy policy",
+    "cookies": "Cookie settings",
     "social": "Social media"
   }
 }

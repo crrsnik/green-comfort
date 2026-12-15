@@ -12,4 +12,5 @@ export const CSS_FILES = [
   'sections/contact.css',
   'sections/footer.css',
   'sections/legal.css',
+  'sections/consent.css',
 ];

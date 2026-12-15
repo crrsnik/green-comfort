@@ -8,6 +8,7 @@
     "_comment": "TODO: display = how it is shown; href = digits only with country code, used in tel: links"
   },
   "email": "greencomfort@mail.ch",
+  "gtm": "GTM-NDXHL7KD",
   "address": {
     "street": "Chemin des Chalets 5",
     "postalCode": "1279",

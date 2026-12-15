@@ -4,6 +4,7 @@
     "description": "Installation, dépannage et entretien de pompes à chaleur, chaudières, plomberie, ventilation et climatisation pour particuliers et entreprises. Déplacement et devis gratuits, prix fixe, travaux garantis."
   },
   "ui": {
+    "consent": { "label": "Cookies", "text": "Avec votre accord, nous utilisons des cookies de mesure d’audience (Google) pour comprendre comment le site est utilisé.", "more": "En savoir plus", "accept": "Accepter", "refuse": "Refuser" },
     "skip": "Aller au contenu",
     "home": "Green Comfort — accueil",
     "nav": { "label": "Navigation principale", "services": "Services", "why": "Pourquoi nous", "contact": "Contact" },
@@ -111,6 +112,7 @@
     "languageTitle": "Langue",
     "rights": "Tous droits réservés.",
     "privacy": "Politique de confidentialité",
+    "cookies": "Paramètres des cookies",
     "social": "Réseaux sociaux"
   }
 }

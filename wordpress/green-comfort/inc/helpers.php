@@ -179,6 +179,7 @@ function gc_company(): array {
 		'hours_schema'  => array_values( array_filter( array_map( 'trim', explode( ',', (string) $opt( 'hours_schema' ) ) ) ) ),
 		'area_served'   => $opt( 'area_served' ),
 		'social'        => array_filter( (array) $opt( 'social', [] ) ),
+		'gtm'           => preg_match( '/^GTM-[A-Z0-9]+$/', (string) $opt( 'gtm_id' ) ) ? (string) $opt( 'gtm_id' ) : '',
 	];
 	$c['recipient'] = $opt( 'form_recipient', $c['email'] );
 	if ( ! $c['phone_href'] && $c['phone_display'] ) {

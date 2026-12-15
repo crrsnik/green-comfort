@@ -5,7 +5,7 @@
     "description": "Comment Green Comfort collecte, utilise et protège vos données personnelles lorsque vous utilisez ce site ou nous contactez.",
     "eyebrow": "Données personnelles",
     "updatedLabel": "Dernière mise à jour :",
-    "updated": "9 décembre 2026",
+    "updated": "15 décembre 2026",
     "intro": "Nous ne collectons que les données nécessaires pour répondre à vos demandes et réaliser nos travaux. Cette page explique quelles données nous traitons, pourquoi, combien de temps nous les conservons et quels sont vos droits.",
     "back": "Retour à l’accueil",
     "sections": [
@@ -27,7 +27,7 @@
           "<strong>Données techniques :</strong> lors de chaque visite, notre hébergeur enregistre automatiquement des journaux techniques (adresse IP, type de navigateur, page consultée, date et heure) afin d’assurer la sécurité et le bon fonctionnement du site."
         ],
         "after": [
-          "Ce site n’utilise ni cookies publicitaires, ni outils de mesure d’audience, ni réseaux sociaux intégrés. Seul votre choix de thème (clair ou sombre) est mémorisé dans votre navigateur ; cette information reste sur votre appareil et ne nous est pas transmise."
+          "Si vous l’acceptez via le bandeau affiché lors de votre première visite, nous utilisons des outils de mesure d’audience de Google (Google Tag Manager et Google Analytics). Ils déposent des cookies pour savoir quelles pages sont consultées, combien de temps, depuis quel type d’appareil et quelle région approximative. Sans votre accord, aucun cookie de mesure n’est déposé. Vous pouvez changer d’avis à tout moment via « Paramètres des cookies » en bas de page. Nous n’utilisons ni cookies publicitaires ni réseaux sociaux intégrés. Votre choix de thème (clair ou sombre) et votre choix concernant les cookies sont mémorisés dans votre navigateur et ne nous sont pas transmis."
         ]
       },
       {
@@ -37,7 +37,8 @@
           "Répondre à votre demande, vous recontacter par le moyen que vous avez choisi, organiser la visite et établir le devis — mesures précontractuelles prises à votre demande et votre consentement (art. 6, par. 1, let. a et b du RGPD).",
           "Exécuter le contrat, assurer le service après-vente et la garantie — exécution du contrat (art. 6, par. 1, let. b).",
           "Respecter nos obligations comptables et fiscales — obligation légale (art. 6, par. 1, let. c).",
-          "Protéger le site contre les abus et les pannes — notre intérêt légitime (art. 6, par. 1, let. f)."
+          "Protéger le site contre les abus et les pannes — notre intérêt légitime (art. 6, par. 1, let. f).",
+          "Mesurer l’audience du site pour l’améliorer — uniquement avec votre consentement, que vous pouvez retirer à tout moment (art. 6, par. 1, let. a du RGPD)."
         ],
         "after": [
           "Nous n’utilisons pas vos données pour de la prospection commerciale sans votre accord distinct, nous ne les vendons pas et nous ne prenons aucune décision automatisée à votre sujet."
@@ -51,6 +52,7 @@
         ],
         "list": [
           "l’hébergement du site (Google Firebase Hosting) ;",
+          "la mesure d’audience, uniquement si vous l’acceptez (Google Tag Manager et Google Analytics — Google Ireland Ltd et Google LLC) ;",
           "la transmission des messages du formulaire (Formspree) ;",
           "notre service de messagerie électronique."
         ],
@@ -71,7 +73,8 @@
         "list": [
           "Demandes sans suite : 3 ans après notre dernier échange, puis suppression.",
           "Clients : pendant toute la durée du contrat et de la garantie, puis pendant les durées légales de conservation des documents comptables et fiscaux.",
-          "Journaux techniques de l’hébergeur : quelques semaines au maximum."
+          "Journaux techniques de l’hébergeur : quelques semaines au maximum.",
+          "Données de mesure d’audience : 14 mois au maximum dans Google Analytics ; les cookies expirent au plus tard après 13 mois."
         ]
       },
       {
@@ -110,7 +113,7 @@
     "description": "How Green Comfort collects, uses and protects your personal data when you use this website or contact us.",
     "eyebrow": "Personal data",
     "updatedLabel": "Last updated:",
-    "updated": "9 December 2026",
+    "updated": "15 December 2026",
     "intro": "We only collect the data we need to answer your enquiries and carry out our work. This page explains what data we process, why, how long we keep it and what your rights are.",
     "back": "Back to the home page",
     "sections": [
@@ -132,7 +135,7 @@
           "<strong>Technical data:</strong> on every visit, our hosting provider automatically records technical logs (IP address, browser type, page visited, date and time) to keep the website secure and working."
         ],
         "after": [
-          "This website does not use advertising cookies, analytics tools or embedded social media. Only your theme choice (light or dark) is stored in your browser; it stays on your device and is never sent to us."
+          "If you accept via the banner shown on your first visit, we use Google analytics tools (Google Tag Manager and Google Analytics). They set cookies to learn which pages are viewed, for how long, from what type of device and from which approximate region. Without your consent, no analytics cookies are set. You can change your mind at any time via “Cookie settings” at the bottom of the page. We do not use advertising cookies or embedded social media. Your theme choice (light or dark) and your cookie choice are stored in your browser and never sent to us."
         ]
       },
       {
@@ -142,7 +145,8 @@
           "To answer your enquiry, get back to you the way you chose, arrange the visit and prepare the quote — steps taken at your request before a contract, and your consent (GDPR Art. 6(1)(a) and (b)).",
           "To carry out the contract and provide after-sales service and warranty — performance of the contract (Art. 6(1)(b)).",
           "To meet our accounting and tax obligations — legal obligation (Art. 6(1)(c)).",
-          "To protect the website against abuse and outages — our legitimate interest (Art. 6(1)(f))."
+          "To protect the website against abuse and outages — our legitimate interest (Art. 6(1)(f)).",
+          "Measuring site traffic to improve the site — only with your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR)."
         ],
         "after": [
           "We do not use your data for marketing without your separate consent, we do not sell it, and we make no automated decisions about you."
@@ -156,6 +160,7 @@
         ],
         "list": [
           "website hosting (Google Firebase Hosting);",
+          "website analytics, only if you accept it (Google Tag Manager and Google Analytics — Google Ireland Ltd and Google LLC);",
           "delivery of contact form messages (Formspree);",
           "our email service."
         ],
@@ -176,7 +181,8 @@
         "list": [
           "Enquiries that do not lead to a contract: 3 years after our last contact, then deleted.",
           "Customers: for the duration of the contract and warranty, then for the periods required by law for accounting and tax records.",
-          "Hosting provider’s technical logs: a few weeks at most."
+          "Hosting provider’s technical logs: a few weeks at most.",
+          "Analytics data: up to 14 months in Google Analytics; cookies expire after 13 months at most."
         ]
       },
       {
@@ -215,7 +221,7 @@
     "description": "Как Green Comfort собирает, использует и защищает ваши персональные данные, когда вы пользуетесь сайтом или связываетесь с нами.",
     "eyebrow": "Персональные данные",
     "updatedLabel": "Последнее обновление:",
-    "updated": "9 декабря 2026 г.",
+    "updated": "15 декабря 2026 г.",
     "intro": "Мы собираем только те данные, которые нужны, чтобы ответить на ваш запрос и выполнить работы. На этой странице объясняется, какие данные мы обрабатываем, зачем, как долго храним и какие у вас есть права.",
     "back": "На главную",
     "sections": [
@@ -237,7 +243,7 @@
           "<strong>Технические данные:</strong> при каждом посещении наш хостинг-провайдер автоматически записывает технические журналы (IP-адрес, тип браузера, открытая страница, дата и время), чтобы обеспечить безопасность и работу сайта."
         ],
         "after": [
-          "Сайт не использует рекламные cookie, счётчики посещаемости и встроенные виджеты соцсетей. В браузере сохраняется только выбранная тема (светлая или тёмная) — эта настройка остаётся на вашем устройстве и нам не передаётся."
+          "Если вы согласитесь в баннере, который появляется при первом посещении, мы используем инструменты статистики Google (Google Tag Manager и Google Analytics). Они устанавливают cookie, чтобы узнать, какие страницы просматриваются, как долго, с какого типа устройства и из какого примерно региона. Без вашего согласия cookie для статистики не устанавливаются. Изменить решение можно в любой момент по ссылке «Настройки cookie» внизу страницы. Мы не используем рекламные cookie и встроенные виджеты соцсетей. Выбранная тема (светлая или тёмная) и ваш выбор по cookie сохраняются в браузере и нам не передаются."
         ]
       },
       {
@@ -247,7 +253,8 @@
           "Чтобы ответить на заявку, связаться с вами выбранным способом, договориться о выезде и подготовить смету — действия по вашему запросу до заключения договора и ваше согласие (ст. 6(1)(a) и (b) GDPR).",
           "Чтобы выполнить договор, обеспечить сервисное и гарантийное обслуживание — исполнение договора (ст. 6(1)(b)).",
           "Чтобы выполнять требования бухгалтерского и налогового учёта — обязанность по закону (ст. 6(1)(c)).",
-          "Чтобы защищать сайт от злоупотреблений и сбоев — наш законный интерес (ст. 6(1)(f))."
+          "Чтобы защищать сайт от злоупотреблений и сбоев — наш законный интерес (ст. 6(1)(f)).",
+          "Сбор статистики посещений для улучшения сайта — только с вашего согласия, которое можно отозвать в любой момент (ст. 6 (1) (a) GDPR)."
         ],
         "after": [
           "Мы не используем ваши данные для рекламных рассылок без отдельного согласия, не продаём их и не принимаем в отношении вас автоматизированных решений."
@@ -261,6 +268,7 @@
         ],
         "list": [
           "хостинг сайта (Google Firebase Hosting);",
+          "статистика посещений, только с вашего согласия (Google Tag Manager и Google Analytics — Google Ireland Ltd и Google LLC);",
           "доставка сообщений из формы заявки (Formspree);",
           "наш почтовый сервис."
         ],
@@ -281,7 +289,8 @@
         "list": [
           "Заявки, не закончившиеся договором, — 3 года с момента последнего контакта, затем удаляются.",
           "Данные клиентов — в течение срока действия договора и гарантии, а затем в течение сроков, установленных законом для бухгалтерских и налоговых документов.",
-          "Технические журналы хостинга — не дольше нескольких недель."
+          "Технические журналы хостинга — не дольше нескольких недель.",
+          "Данные статистики — не более 14 месяцев в Google Analytics; срок действия cookie — не более 13 месяцев."
         ]
       },
       {
@@ -320,7 +329,7 @@
     "description": "Como a Green Comfort recolhe, utiliza e protege os seus dados pessoais quando utiliza este site ou nos contacta.",
     "eyebrow": "Dados pessoais",
     "updatedLabel": "Última atualização:",
-    "updated": "9 de dezembro de 2026",
+    "updated": "15 de dezembro de 2026",
     "intro": "Recolhemos apenas os dados necessários para responder aos seus pedidos e realizar os nossos trabalhos. Esta página explica que dados tratamos, porquê, durante quanto tempo os conservamos e quais são os seus direitos.",
     "back": "Voltar à página inicial",
     "sections": [
@@ -342,7 +351,7 @@
           "<strong>Dados técnicos:</strong> em cada visita, o nosso fornecedor de alojamento regista automaticamente registos técnicos (endereço IP, tipo de navegador, página consultada, data e hora) para garantir a segurança e o bom funcionamento do site."
         ],
         "after": [
-          "Este site não utiliza cookies publicitários, ferramentas de medição de audiência nem redes sociais incorporadas. Apenas a sua escolha de tema (claro ou escuro) é guardada no seu navegador; essa informação fica no seu dispositivo e não nos é enviada."
+          "Se aceitar no aviso apresentado na sua primeira visita, utilizamos ferramentas de medição de audiência da Google (Google Tag Manager e Google Analytics). Estas colocam cookies para saber que páginas são vistas, durante quanto tempo, a partir de que tipo de dispositivo e de que região aproximada. Sem o seu consentimento, não é colocado nenhum cookie de medição. Pode mudar de ideias a qualquer momento através de «Definições de cookies», no fundo da página. Não utilizamos cookies publicitários nem redes sociais incorporadas. A sua escolha de tema (claro ou escuro) e a sua escolha sobre cookies ficam guardadas no seu navegador e nunca nos são enviadas."
         ]
       },
       {
@@ -352,7 +361,8 @@
           "Responder ao seu pedido, contactá-lo pela forma que escolheu, marcar a visita e elaborar o orçamento — diligências pré-contratuais a seu pedido e o seu consentimento (art. 6.º, n.º 1, al. a) e b) do RGPD).",
           "Executar o contrato e prestar assistência pós-venda e garantia — execução do contrato (art. 6.º, n.º 1, al. b)).",
           "Cumprir as nossas obrigações contabilísticas e fiscais — obrigação legal (art. 6.º, n.º 1, al. c)).",
-          "Proteger o site contra abusos e falhas — o nosso interesse legítimo (art. 6.º, n.º 1, al. f))."
+          "Proteger o site contra abusos e falhas — o nosso interesse legítimo (art. 6.º, n.º 1, al. f)).",
+          "Medir a audiência do site para o melhorar — apenas com o seu consentimento, que pode retirar a qualquer momento (art. 6.º, n.º 1, al. a) do RGPD)."
         ],
         "after": [
           "Não utilizamos os seus dados para marketing sem o seu consentimento específico, não os vendemos e não tomamos decisões automatizadas a seu respeito."
@@ -366,6 +376,7 @@
         ],
         "list": [
           "alojamento do site (Google Firebase Hosting);",
+          "a medição de audiência, apenas se a aceitar (Google Tag Manager e Google Analytics — Google Ireland Ltd e Google LLC);",
           "envio das mensagens do formulário (Formspree);",
           "o nosso serviço de correio eletrónico."
         ],
@@ -386,7 +397,8 @@
         "list": [
           "Pedidos sem seguimento: 3 anos após o último contacto, sendo depois apagados.",
           "Clientes: durante o contrato e a garantia e, depois, durante os prazos legais de conservação dos documentos contabilísticos e fiscais.",
-          "Registos técnicos do alojamento: algumas semanas, no máximo."
+          "Registos técnicos do alojamento: algumas semanas, no máximo.",
+          "Dados de medição de audiência: até 14 meses no Google Analytics; os cookies expiram, no máximo, ao fim de 13 meses."
         ]
       },
       {

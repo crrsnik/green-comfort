@@ -67,6 +67,7 @@ add_action(
 					gc_f( $g, 'phone_href', 'Phone (for dialing)', 'text', [ 'instructions' => 'Digits with country code, e.g. +41790000000. Empty = derived from the shown number.', 'wrapper' => [ 'width' => 50 ] ] ),
 					gc_f( $g, 'email', 'Email', 'email', [ 'wrapper' => [ 'width' => 50 ] ] ),
 					gc_f( $g, 'form_recipient', 'Form requests go to', 'email', [ 'instructions' => 'Empty = the email above.', 'wrapper' => [ 'width' => 50 ] ] ),
+					gc_f( $g, 'gtm_id', 'Google Tag Manager ID', 'text', [ 'placeholder' => 'GTM-XXXXXXX', 'instructions' => 'Empty = no analytics and no cookie banner. Analytics only runs after the visitor accepts.' ] ),
 					gc_f( $g, 'street', 'Street', 'text', [ 'wrapper' => [ 'width' => 50 ] ] ),
 					gc_f( $g, 'postal_code', 'Postal code', 'text', [ 'wrapper' => [ 'width' => 20 ] ] ),
 					gc_f( $g, 'city', 'City', 'text', [ 'wrapper' => [ 'width' => 30 ] ] ),

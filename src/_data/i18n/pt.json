@@ -4,6 +4,7 @@
     "description": "Instalação, reparação e manutenção de bombas de calor, caldeiras, canalização, ventilação e ar condicionado para particulares e empresas. Deslocação e orçamento gratuitos, preço fixo, trabalhos com garantia."
   },
   "ui": {
+    "consent": { "label": "Cookies", "text": "Com o seu consentimento, utilizamos cookies de medição de audiência (Google) para perceber como o site é utilizado.", "more": "Saber mais", "accept": "Aceitar", "refuse": "Recusar" },
     "skip": "Saltar para o conteúdo",
     "home": "Green Comfort — página inicial",
     "nav": { "label": "Navegação principal", "services": "Serviços", "why": "Porquê nós", "contact": "Contacto" },
@@ -111,6 +112,7 @@
     "languageTitle": "Idioma",
     "rights": "Todos os direitos reservados.",
     "privacy": "Política de privacidade",
+    "cookies": "Definições de cookies",
     "social": "Redes sociais"
   }
 }

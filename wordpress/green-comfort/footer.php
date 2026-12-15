@@ -57,9 +57,21 @@ $gc_social  = array_filter( array_intersect_key( $gc_company['social'], array_fl
 		<div class="container site-footer__bottom">
 			<p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( $gc_company['name'] ); ?>. <?php echo gc_te( 'footer.rights' ); ?></p>
 			<a class="site-footer__link" href="<?php echo esc_url( gc_privacy_url() ); ?>"<?php echo is_page() && get_permalink() === gc_privacy_url() ? ' aria-current="page"' : ''; ?>><?php echo gc_te( 'footer.privacy' ); ?></a>
+			<?php if ( $gc_company['gtm'] ) : ?>
+			<button class="site-footer__link" type="button" data-consent-open hidden><?php echo gc_te( 'footer.cookies' ); ?></button>
+			<?php endif; ?>
 		</div>
 	</div>
 </footer>
+<?php if ( $gc_company['gtm'] ) : ?>
+<section class="consent" data-consent hidden aria-label="<?php echo esc_attr( gc_t( 'ui.consent.label' ) ); ?>">
+	<p class="consent__text"><?php echo gc_text( gc_t( 'ui.consent.text' ) ); ?> <a href="<?php echo esc_url( gc_privacy_url() ); ?>#data"><?php echo gc_te( 'ui.consent.more' ); ?></a></p>
+	<div class="consent__actions">
+		<button class="btn btn--sm consent__btn--ghost" type="button" data-consent-choice="denied"><?php echo gc_te( 'ui.consent.refuse' ); ?></button>
+		<button class="btn btn--sm" type="button" data-consent-choice="granted"><?php echo gc_te( 'ui.consent.accept' ); ?></button>
+	</div>
+</section>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

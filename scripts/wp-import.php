@@ -298,6 +298,7 @@ foreach ( $codes as $code ) {
 update_field( $c( 'phone_display' ), $site['phone']['display'], 'option' );
 update_field( $c( 'phone_href' ), $site['phone']['href'], 'option' );
 update_field( $c( 'email' ), $site['email'], 'option' );
+update_field( $c( 'gtm_id' ), $site['gtm'] ?? '', 'option' );
 update_field( $c( 'street' ), $a['street'], 'option' );
 update_field( $c( 'postal_code' ), $a['postalCode'], 'option' );
 update_field( $c( 'city' ), $a['city'], 'option' );
